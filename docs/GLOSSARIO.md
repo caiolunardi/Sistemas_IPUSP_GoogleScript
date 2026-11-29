@@ -17,6 +17,8 @@ Termos que aparecem na documentação e nas telas, para quem não é do Serviço
 | **Interdepartamentais / Outras Unidades** | Abas da grade para disciplinas de mais de um departamento e para as oferecidas por outras unidades da USP. |
 | **Secretarias** | Secretarias dos departamentos, que preenchem dia, horário e sala na planilha da grade. |
 | **BUSP** | Bilhete Único USP, o cartão de transporte dos alunos. O Serviço de Graduação recebe os pedidos de 2ª via. |
+| **Serviço Técnico de Apoio Financeiro** | Setor que cuida da parte financeira (chamado no código de "Financeiro" e, pela equipe, de contabilidade). Na 2ª via do BUSP, confere o pagamento do aluno, faz o recolhimento da taxa e anexa o Recibo e o Recolhimento no [painel do Financeiro](sistemas/segunda-via-busp/painel-financeiro/README.md). |
+| **Recibo e Recolhimento (BUSP)** | Os dois comprovantes que o Serviço Técnico de Apoio Financeiro anexa a cada pedido de 2ª via do BUSP. Vão por e-mail ao aluno e ficam na pasta do pedido. |
 | **Intercambistas** | Alunos de outras universidades em intercâmbio no IP, com formulário próprio de inclusão e exclusão de disciplinas. |
 
 ## Vida acadêmica
