@@ -62,7 +62,7 @@ Se a planilha da auditoria não abrir, o painel **recusa a alteração** ("A aud
 | Habilitações e Matrícula | Abertura de Habilitações | situação “pendente” (aba atual e aba 2021–2022) |
 | Habilitações e Matrícula | Trancamento Total | situação diferente de “concluído” |
 | Habilitações e Matrícula | Trancamento Parcial | situação “pendente” |
-| Habilitações e Matrícula | Matrícula de Intercambistas | pendentes de inclusão e de exclusão, em selos separados |
+| Habilitações e Matrícula | Matrícula de Intercambistas (abre o [gerenciador](../matricula-intercambistas/gerenciador/README.md)) | pendentes de inclusão e de exclusão, em selos separados; conta **disciplinas**, e o gerenciador conta alunos ([G7](../matricula-intercambistas/gerenciador/RISCOS_E_ACHADOS.md#g7)) |
 | Habilitações e Matrícula | Exclusão de Disciplinas | alunos com ao menos uma disciplina não concluída |
 | Outros Serviços | 2ª Via do BUSP | vermelho: pendente de análise/emissão; amarelo: aguardando o serviço técnico de apoio financeiro |
 | Grade Horária | Configurações de Grade Horária | não tem |
