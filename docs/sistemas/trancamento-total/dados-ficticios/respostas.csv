@@ -1,0 +1,12 @@
+Situação,Carimbo de data/hora,Endereço de e-mail,Nome Completo,Número USP,Ano de Ingresso,E-mail para contato,Justificativa,Está ciente de todas as informações pertinentes e confirma o trancamento total de matrícula a partir do semestre vigente?,Registro ID,Versão,Data de Conclusão,E-mail Enviado
+pendente,10/11/2026 09:00:00,aluno.teste21@exemplo.invalid,Aluno Teste 21,9900021,2023,,Mudança de cidade por motivo de trabalho.,SIM,,,,
+pendente,12/11/2026 14:30:00,aluno.teste22@exemplo.invalid,Aluno Teste 22,9900022,2022,contato.teste22@exemplo.invalid,,SIM,,,,
+Concluído,01/09/2026 10:00:00,aluno.teste23@exemplo.invalid,Aluno Teste 23,9900023,2021,,Motivo de saúde (texto fictício).,SIM,00000000-0000-4000-8000-000000000023,2,03/09/2026 15:00:00,03/09/2026 15:00
+pendente,15/11/2026 08:15:00,aluno.teste24@exemplo.invalid,Aluno Teste 24,9900024,2024,,Preciso trabalhar em tempo integral.,SIM,00000000-0000-4000-8000-000000000024,1,,ENVIANDO…
+pendente,16/11/2026 11:00:00,aluno.teste25@exemplo.invalid,Aluno Teste 25,9900025,2023,,,SIM,,,,
+pendente,17/11/2026 16:20:00,aluno.teste26@exemplo.invalid,Aluno Teste 26,9900026,2022,,,SIM,,,,
+Concluido,20/08/2026 09:40:00,aluno.teste27@exemplo.invalid,Aluno Teste 27,9900027,2020,,Intercâmbio sem aproveitamento.,SIM,00000000-0000-4000-8000-000000000027,3,22/08/2026 10:00:00,
+pendente,18/11/2026 10:10:00,email-invalido,Aluno Teste 28,9900028,2025,,Motivos familiares.,SIM,00000000-0000-4000-8000-000000000028,1,,
+pendente,19/11/2026 13:00:00,aluno.teste29@exemplo.invalid,Aluno Teste 29,9900029,2023,,Motivos pessoais.,SIM,00000000-0000-4000-8000-000000000029,1,,
+pendente,19/11/2026 13:05:00,aluno.teste30@exemplo.invalid,Aluno Teste 30,9900030,2023,,Motivos pessoais.,SIM,00000000-0000-4000-8000-000000000029,1,,
+pendente,21/11/2026 09:00:00,aluno.teste31@exemplo.invalid,,9900031,2024,,,SIM,,,,

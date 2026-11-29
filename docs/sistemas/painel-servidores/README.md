@@ -60,7 +60,7 @@ Se a planilha da auditoria não abrir, o painel **recusa a alteração** ("A aud
 | Pessoas | **Pessoas do IPUSP** (hoje abre a Busca de Alunos) | não tem |
 | Diplomas e Colação de Grau | Emissão de Diplomas (abre o [Gerenciador de Colação de Grau e Diplomas](../emissao-diplomas/README.md); a partir da 4.0.0, o projeto autônomo, ver [troca do endereço](MANUAL_OPERACAO.md)) | conferência de dados pessoais diferente de OK |
 | Habilitações e Matrícula | Abertura de Habilitações | situação “pendente” (aba atual e aba 2021–2022) |
-| Habilitações e Matrícula | Trancamento Total | situação diferente de “concluído” |
+| Habilitações e Matrícula | Trancamento Total (abre o [gerenciador](../trancamento-total/gerenciador/README.md)) | situação diferente de “concluído”; o gerenciador considera concluída a situação que contém “conclu” ([G11](../trancamento-total/gerenciador/RISCOS_E_ACHADOS.md#g11)) |
 | Habilitações e Matrícula | Trancamento Parcial | situação “pendente” |
 | Habilitações e Matrícula | Matrícula de Intercambistas (abre o [gerenciador](../matricula-intercambistas/gerenciador/README.md)) | pendentes de inclusão e de exclusão, em selos separados; conta **disciplinas**, e o gerenciador conta alunos ([G7](../matricula-intercambistas/gerenciador/RISCOS_E_ACHADOS.md#g7)) |
 | Habilitações e Matrícula | Exclusão de Disciplinas | alunos com ao menos uma disciplina não concluída |

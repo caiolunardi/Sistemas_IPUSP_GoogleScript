@@ -42,6 +42,7 @@ Termos que aparecem na documentação e nas telas, para quem não é do Serviço
 | Termo | Significado |
 |---|---|
 | **Protocolo (colação)** | Número `PCG-AAAAS-NNNNN` que o Formulário de Pedido de Colação de Grau 2.0 dá a cada pedido, só depois de gravá-lo. Recebido não quer dizer deferido. |
+| **Registro ID e Versão** | Colunas que os gerenciadores de Abertura de Habilitações e de Trancamento Total acrescentam à planilha de respostas: um identificador único de cada pedido e um contador que sobe a cada gravação, para uma pessoa não salvar por cima da outra. O gerenciador dos intercambistas usa só o Registro ID. Não se editam à mão. |
 | **Chave de envio** | Código que a página do formulário gera para cada envio. Enviar de novo com a mesma chave devolve o mesmo protocolo, sem duplicar o pedido. |
 | **ADR** | *Architecture Decision Record*, registro de decisão arquitetural: documento curto que diz o que foi decidido, por quê, quais alternativas havia e quando rever. Ficam em [`arquitetura/`](arquitetura/README.md). |
 | **Google Apps Script** | Plataforma do Google para programar sobre Planilhas, Drive e Gmail. Todos os sistemas daqui são feitos nela. |

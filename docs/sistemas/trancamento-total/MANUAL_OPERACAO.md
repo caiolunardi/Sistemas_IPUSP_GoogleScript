@@ -38,6 +38,10 @@ Depois:
 2. **Implantar → Gerenciar implantações → editar (lápis) → Versão: Nova versão → Implantar.** O link do formulário continua o mesmo.
 3. Teste com a sua própria conta: abra o link, envie um pedido de teste, confira o recibo e apague a linha de teste da planilha.
 
+## Atualizar para a v1.3
+
+Em 29/11/2026, a produção está na v1.2. A v1.3 muda só `Codigo.gs` e `TrancamentoFormApp.html`, não pede autorização nova e, sem a propriedade `AMBIENTE`, funciona como a v1.2. Passo a passo em [produção × repositório](PRODUCAO_X_REPOSITORIO.md#formulário-v12--v13).
+
 ## Ambiente de homologação
 
 Para testar no `/exec` sem tocar nas planilhas de produção, use uma cópia do projeto com a propriedade `AMBIENTE` = `homologacao` e as planilhas de teste na coluna `Homologação` do `ID_INDEX`. Passo a passo em [Ambiente de homologação](../AMBIENTE_DE_HOMOLOGACAO.md). O projeto de produção não recebe essa propriedade.

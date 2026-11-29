@@ -3,6 +3,8 @@
 Vale para os formulários dos alunos que leem as planilhas pelo `ID_INDEX`: [Exclusão de Disciplinas](exclusao-disciplinas/README.md) (v1.2), [Trancamento Parcial](trancamento-parcial/README.md) (v1.2), [Trancamento Total](trancamento-total/README.md) (v1.3) [Abertura de Habilitação](abertura-habilitacoes/formulario/README.md) (v2.0, ainda não implantada) e [Pedido de Colação de Grau](pedido-colacao-grau/README.md) (v2.0.0, em PR; roteiro próprio em [HOMOLOGACAO.md](pedido-colacao-grau/HOMOLOGACAO.md#versão-200-pr-3-do-plano--testes-locais-e-roteiro-no-google)).
 
 > **Não vale para a Estrutura Curricular (Grade Horaria - Config).** Ela não lê `AMBIENTE`: usa sempre a coluna `ID de Produção` do `ID_INDEX` e nunca a coluna `Homologação` ([`Configuracao.gs`](../../sistemas/estrutura-curricular/src/Configuracao.gs)). Por isso, os passos abaixo não isolam a Estrutura. Um projeto de homologação dela com o `ID_INDEX` da produção leria e gravaria as planilhas reais. A homologação da Estrutura precisa de um projeto próprio, com `ID_INDEX_SPREADSHEET_ID` apontando para um `ID_INDEX` fictício ([PR #32](https://github.com/caiolunardi/Sistemas_IPUSP_GoogleScript/pull/32)).
+>
+> **Também não vale para o Gerenciador de Trancamento Total v1.1**, pelo mesmo motivo: a cópia dele aponta para um `ID_INDEX` de teste ([roteiro](trancamento-total/gerenciador/HOMOLOGACAO.md#roteiro-para-uma-cópia-de-homologação-da-v11)).
 
 A homologação é uma **cópia do projeto Apps Script** que grava em **cópias das planilhas**. Assim dá para enviar pedidos de verdade pelo `/exec`, conferir o recibo e o que foi gravado, sem tocar nas planilhas de produção e sem pedido falso aparecendo para a equipe.
 

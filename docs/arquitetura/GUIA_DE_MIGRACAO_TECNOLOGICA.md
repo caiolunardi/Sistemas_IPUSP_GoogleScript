@@ -127,17 +127,17 @@ Fonte: [catálogo](../SISTEMAS.md), estado conferido em 20/10/2026. Detalhes de 
 - **Dados:** lê `PLANILHA_ALUNOS`; grava `TRANCAMENTO_TOTAL_MATRICULA`, sem tocar nas colunas do gerenciador.
 - **Recursos:** `SpreadsheetApp`, `LockService`, `MailApp`, `Session`.
 - **Regras críticas:** pedido pendente do mesmo e-mail exige confirmação, conferido dentro da trava.
-- **Estado:** v1.3 no Git; homologação pendente.
+- **Estado:** v1.3 no Git; em produção a v1.2 (29/11/2026); homologação pendente.
 
 ### Gerenciador de Trancamento Total (equipe)
 
-- **Finalidade:** tratar os pedidos de trancamento total: concluir, reabrir, avisar o aluno. [código](../../sistemas/trancamento-total/gerenciador/README.md)
+- **Finalidade:** tratar os pedidos de trancamento total: concluir, reabrir, avisar o aluno. [docs](../sistemas/trancamento-total/gerenciador/README.md) · [código](../../sistemas/trancamento-total/gerenciador/README.md)
 - **Dados:** lê e grava `TRANCAMENTO_TOTAL_MATRICULA` (situação, `Registro ID`, `Versão`, `E-mail Enviado`, `Data de Conclusão`).
 - **Recursos:** `SpreadsheetApp`, `LockService`, `MailApp`.
 - **Regras críticas:** versão da linha contra sobrescrita; reserva antes do e-mail.
 - **Testes:** `testar_backend.js`.
-- **Estado:** em uso a **v1.0**, que não está no Git (ID literal no código); a v1.1 do Git não foi implantada, por decisão do responsável funcional.
-- **Lacunas:** **nenhuma autorização no servidor** ([dados e segurança](../sistemas/trancamento-total/DADOS_E_SEGURANCA_GERENCIADOR.md)); a migração não pode herdar isso.
+- **Estado:** em uso a **v1.0** (conferida em 29/11/2026), que não está no Git (ID literal no código); a v1.1 do Git não foi implantada nem homologada ([produção × repositório](../sistemas/trancamento-total/PRODUCAO_X_REPOSITORIO.md#gerenciador-v10--v11)).
+- **Lacunas:** **nenhuma autorização no servidor** ([dados e segurança](../sistemas/trancamento-total/DADOS_E_SEGURANCA_GERENCIADOR.md)); a migração não pode herdar isso. O aviso "matrícula trancada" pode sair sem concluir o pedido, e a página regrava as linhas ao abrir ([achados](../sistemas/trancamento-total/gerenciador/RISCOS_E_ACHADOS.md)).
 
 ### Painel de Sistemas (servidores)
 

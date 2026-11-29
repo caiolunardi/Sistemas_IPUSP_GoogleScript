@@ -4,9 +4,9 @@
 
 ## 1. Escopo
 
-- Sistema: Gerenciador de Trancamento Total de Matrícula (v1.1 no repositório; v1.0 em uso, segundo o [README do código](../../../sistemas/trancamento-total/gerenciador/README.md)).
+- Sistema: Gerenciador de Trancamento Total de Matrícula (v1.1 no repositório, não implantada; **v1.0 em uso**, confirmada em 29/11/2026 pelos arquivos que o responsável entregou). Documentação: [gerenciador/](gerenciador/README.md); achados: [G1 a G13](gerenciador/RISCOS_E_ACHADOS.md).
 - Público: equipe do Serviço de Graduação.
-- Ambiente: produção existente; sem ambiente de homologação.
+- Ambiente: produção existente; sem ambiente de homologação. Roteiro para uma cópia da v1.1 em [homologação](gerenciador/HOMOLOGACAO.md).
 - Responsável funcional: Serviço de Graduação — A VALIDAR (nome não registrado aqui).
 
 ## 2. Dados tratados
@@ -26,6 +26,8 @@
 | `ID_INDEX` | `Script Properties["ID_INDEX_SPREADSHEET_ID"]` | leitura pela identidade de execução |
 | Planilha de respostas | chave `TRANCAMENTO_TOTAL_MATRICULA` no `ID_INDEX` | **edição** pela identidade de execução |
 | Envio de e-mail | `MailApp` (conta de execução), resposta para o e-mail institucional | conta institucional |
+
+Na **v1.0 em uso**, a planilha de respostas é aberta pelo ID escrito no código (`ID_PLANILHA`), sem `ID_INDEX` nem Script Property ([G7](gerenciador/RISCOS_E_ACHADOS.md#g7)).
 
 ## 4. Web App
 
@@ -50,7 +52,7 @@ ID_INDEX_SPREADSHEET_ID
 
 ## 6. Logs
 
-- Log de execuções: falha da migração automática do Registro ID (mensagem técnica). Nomes ficam fora do registro de execução (v1.1, segundo o README do código).
+- Log de execuções: falha da migração automática do Registro ID (mensagem técnica). Na v1.1, nomes ficam fora do registro de execução. **Na v1.0 em uso**, a correção de Registro ID repetido e o `diagnosticarPlanilha` escrevem o nome do aluno ([G10](gerenciador/RISCOS_E_ACHADOS.md#g10)).
 - Proibido em log: nome, nº USP, e-mails, justificativa.
 
 ## 7. Compartilhamento e acesso
@@ -60,14 +62,14 @@ ID_INDEX_SPREADSHEET_ID
 
 ## 8. Dados de teste
 
-`testes/testar_backend.js`: Apps Script simulado com pedidos inventados; nenhum dado real.
+`testes/testar_backend.js`: Apps Script simulado com pedidos inventados; nenhum dado real. Para a cópia de homologação: [CSV fictício](dados-ficticios/README.md).
 
 ## 9. Pontos LGPD/institucionais
 
 - Finalidade: tratar os pedidos de trancamento total e avisar o aluno.
 - Base legal: **A VALIDAR INSTITUCIONALMENTE**.
 - Retenção: **A VALIDAR INSTITUCIONALMENTE** (a planilha guarda todos os pedidos).
-- Dado sensível: a justificativa pode trazer informação de saúde; acesso deve ser o mínimo necessário.
+- Dado sensível: a justificativa pode trazer informação de saúde; acesso deve ser o mínimo necessário. A lista de pendentes mostra os primeiros 90 caracteres de cada justificativa ([G12](gerenciador/RISCOS_E_ACHADOS.md#g12)).
 
 ## 10. Incidentes
 
@@ -79,4 +81,4 @@ Se o acesso tiver sido aberto a outras contas: voltar "Quem pode acessar" para "
 
 ## 12. Homologação
 
-Sem homologação da v1.1 registrada. O `SECURITY_CHECKLIST.md` depende da implantação real.
+Sem homologação da v1.1 registrada; roteiro em [gerenciador/HOMOLOGACAO.md](gerenciador/HOMOLOGACAO.md). O `SECURITY_CHECKLIST.md` depende da implantação real.
