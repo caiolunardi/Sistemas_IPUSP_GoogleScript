@@ -25,6 +25,7 @@
 | Diplomas e colação (equipe) | [Gerenciador de Colação de Grau e Diplomas](docs/sistemas/emissao-diplomas/README.md) |
 | Formulário de colação (alunos) | [Inventário do formulário e fronteira de anexos](docs/sistemas/pedido-colacao-grau/README.md); legado não versionado; fonte 2.0 em `sistemas/pedido-colacao-grau/src/` (em PR, não implantada) |
 | 2ª via do BUSP (formulário, painel do Financeiro/contabilidade, gerenciador) | [2ª via do BUSP](docs/sistemas/segunda-via-busp/README.md): documentação das três peças e do [fluxo completo](docs/sistemas/segunda-via-busp/FLUXO_COMPLETO.md); código de nenhuma das três peças no Git |
+| Matrícula dos Intercambistas (formulário e gerenciador) | [Matrícula dos Intercambistas](docs/sistemas/matricula-intercambistas/README.md): documentação das duas peças e do [modelo de dados](docs/sistemas/matricula-intercambistas/MODELO_DE_DADOS.md); código de nenhuma das duas no Git |
 | Módulos ainda não incorporados | [Limites do acervo](docs/ARQUITETURA_GERAL.md#6-limites-conhecidos); conferir PRs/documentos autorizados antes de assumir código na main |
 
 **Desambiguação:** nomes de processos acadêmicos podem corresponder a formulário, gerenciador e/ou script vinculado a planilha, com implantações independentes. Não escolher o primeiro caminho encontrado sem identificar o componente.

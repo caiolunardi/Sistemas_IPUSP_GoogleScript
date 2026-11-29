@@ -1,0 +1,16 @@
+Situação do Pedido,Carimbo de data/hora,Protocolo,Tipo de Solicitação,E-mail,Nome Completo,Número USP,Código da Disciplina,Turma,Observações,Registro ID,Resultado,Motivo,Data de Conclusão
+Concluído,03/08/2026 10:15:00,INT-20260803101500-101,Inclusão,intercambista.teste.01@exemplo.invalid,Intercambista Teste 01,9900101,PSA0001,1,,,Deferido,,05/08/2026 14:00:00
+Concluído,03/08/2026 10:15:00,INT-20260803101500-101,Inclusão,intercambista.teste.01@exemplo.invalid,Intercambista Teste 01,9900101,PSC0002,1,,,Deferido,,05/08/2026 14:00:00
+Concluído,03/08/2026 10:15:00,INT-20260803101500-101,Inclusão,intercambista.teste.01@exemplo.invalid,Intercambista Teste 01,9900101,PSE0003,2,,,Deferido,,05/08/2026 14:00:00
+Concluído,12/08/2026 09:30:00,INT-20260812093000-102,Exclusão,intercambista.teste.01@exemplo.invalid,Intercambista Teste 01,9900101,PSC0002,1,,,Deferido,,13/08/2026 11:00:00
+Pendente,20/11/2026 16:45:00,INT-20261120164500-103,Exclusão,intercambista.teste.01@exemplo.invalid,Intercambista Teste 01,9900101,PSE0003,2,,,,,
+Pendente,20/11/2026 16:50:00,INT-20261120165000-104,Inclusão,intercambista.teste.01@exemplo.invalid,Intercambista Teste 01,9900101,PST0004,,Disciplina optativa / elective course,,,,
+Pendente,18/11/2026 11:00:00,INT-20261118110000-201,Inclusão,intercambista.teste.02@exemplo.invalid,Intercambista Teste 02,9900102,PSA0001,2,Primeiro semestre na USP,,,,
+Pendente,21/11/2026 08:20:00,INT-20261121082000-202,Inclusão,intercambista.teste.02@exemplo.invalid,Intercambista Teste 02,9900102,PSP0008,1,,,,,
+Concluído,04/08/2026 13:10:00,INT-20260804131000-301,Inclusão,intercambista.teste.03@exemplo.invalid,Intercambista Teste 03,9900103,PSA0005,1,,,Indeferido,Turma sem vagas,06/08/2026 10:00:00
+Pendente,22/11/2026 10:00:00,INT-20261122100000-401,Inclusão,intercambista.teste.04@exemplo.invalid,Intercambista Teste 04,9900104,PSB0006,1,,,,,
+Pendente,23/11/2026 15:30:00,INT-20261123153000-402,Inclusão,intercambista.teste.04@exemplo.invalid,Outra Pessoa Teste,9900199,PSB0007,1,Pedido com o e-mail de outra pessoa,,,,
+pendente,24/11/2026 09:00:00,INT-20261124090000-501,Inclusao,intercambista.teste.05@exemplo.invalid,Intercambista Teste 05,9900105,PSA0001,1,Situação e tipo fora do padrão,,,,
+Pendente,24/11/2026 09:05:00,INT-20261124090500-601,Exclusão,intercambista.teste.06@exemplo.invalid,Intercambista Teste 06,9900106,,,Linha sem código de disciplina,,,,
+Pendente,25/11/2026 14:00:00,INT-20261125140000-701,Inclusão,intercambista.teste.07@exemplo.invalid,Intercambista Teste 07,9900107,PSA0009,1,,id-teste-duplicado-0001,,,
+Pendente,25/11/2026 14:00:00,INT-20261125140000-701,Inclusão,intercambista.teste.07@exemplo.invalid,Intercambista Teste 07,9900107,PSC0010,1,,id-teste-duplicado-0001,,,

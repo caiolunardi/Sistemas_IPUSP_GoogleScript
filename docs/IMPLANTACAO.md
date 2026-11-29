@@ -85,7 +85,7 @@ Projetos registrados em 26/10/2026, com o nome exatamente como está no Google. 
 | `GRADIP · Gerenciador de Colação de Grau e Diplomas · PRODUÇÃO - Vinculado` e `· HOMOLOGACAO - vinculado` | 3.x, ligados à planilha de diplomas; saem de uso depois da troca do link no Painel dos servidores | (a 3.x não confere lista) |
 | `GRADIP · Formulário de Pedido de Colação de Grau · HOMOLOGACAO` (o de produção, com o mesmo padrão, ainda a criar) | [Formulário de Pedido de Colação de Grau 2.0](sistemas/pedido-colacao-grau/README.md) (em PR; projetos novos, decisão D14; o legado continua no projeto atual até a virada) | nenhuma: formulário dos alunos, a identidade é o e-mail `@usp.br` da sessão |
 | `GRADIP · Gerenciador BUSP · PRODUÇÃO` | fora do repositório; [documentado](sistemas/segunda-via-busp/gerenciador/README.md) (o código não confere nenhuma lista) | `GERENCIADOR_BUSP` |
-| `GRADIP · Gerenciador de Matrícula dos Intercambistas · PRODUÇÃO` | fora do repositório | `GERENCIADOR_INTERCAMBISTAS` |
+| `GRADIP · Gerenciador de Matrícula dos Intercambistas · PRODUÇÃO` | fora do repositório; [documentado](sistemas/matricula-intercambistas/gerenciador/README.md) (o código não confere nenhuma lista) | `GERENCIADOR_INTERCAMBISTAS` |
 
 A coluna da aba diz qual lista o sistema deveria usar; só o Painel dos servidores, a Grade Horaria - Config e o Gerenciador de Abertura de Habilitações conferem essa lista no servidor (o Gerenciador de Colação de Grau e Diplomas passa a conferir na 4.0.0, ainda não implantada). Diferenças de grafia que ainda existem no Google (`HOMOLOGACAO`, `Matricula`, `Horaria`, `exclusão` em minúsculas) ficam como estão até o responsável renomear o projeto; a documentação acompanha o nome do Google.
 

@@ -21,7 +21,8 @@ Termos que aparecem na documentação e nas telas, para quem não é do Serviço
 | **Recibo e Recolhimento (BUSP)** | Os dois comprovantes que o Serviço Técnico de Apoio Financeiro anexa a cada pedido de 2ª via do BUSP. Vão por e-mail ao aluno e ficam na pasta do pedido. |
 | **Protocolo (BUSP)** | Os 8 primeiros caracteres do identificador do pedido de 2ª via do BUSP, mostrados ao aluno na tela de confirmação. É o começo do `ID` na planilha e do nome da pasta do pedido; o gerenciador da equipe não o mostra. |
 | **Casos da 2ª via do BUSP** | Defeito no cartão (só no balcão, sem pedido online), Roubo/Furto (com B.O., analisado pela equipe) e Perda/Extravio (com taxa paga por Pix, passa pelo Serviço Técnico de Apoio Financeiro). |
-| **Intercambistas** | Alunos de outras universidades em intercâmbio no IP, com formulário próprio de inclusão e exclusão de disciplinas. |
+| **Intercambistas** | Alunos de outras universidades em intercâmbio no IP, com formulário próprio de inclusão e exclusão de disciplinas ([processo](sistemas/matricula-intercambistas/README.md)). |
+| **Protocolo (Intercambistas)** | Número `INT-aaaammddhhmmss-NNN` que o formulário dos intercambistas mostra na tela ao fim do envio. É o mesmo em todas as disciplinas do envio; não vem no e-mail e o gerenciador não o mostra. |
 
 ## Vida acadêmica
 
