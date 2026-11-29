@@ -26,7 +26,7 @@ O `Codigo.gs` tem **três identificadores operacionais literais** (planilha do B
 | `DOMINIO_PERMITIDO` | `usp.br` | — |
 | `MAX_UPLOAD_BYTES` | 15 MB por arquivo | — |
 | `EXTENSOES_PROIBIDAS` | 16 extensões recusadas (`.exe`, `.js`, `.html`, `.ps1`…) | a mesma lista do Gerenciador de Diplomas |
-| `STATUS_AGUARDANDO`, `STATUS_CONFIRMADO` | os dois status ([modelo de dados](../MODELO_DE_DADOS.md#valores-que-o-financeiro-reconhece-na-coluna-status)) | — |
+| `STATUS_AGUARDANDO`, `STATUS_CONFIRMADO` | os dois status ([modelo de dados](../MODELO_DE_DADOS.md#valores-da-coluna-status)) | — |
 | `CABECALHOS_PEDIDOS` | os 15 títulos da aba `Pedidos` | — |
 
 O comentário de abertura registra a implantação pretendida: **Executar como** "Eu" (a conta institucional `gradip@usp.br`) e **Quem pode acessar** "Qualquer pessoa com uma conta do Google", com a autorização feita no código. A implantação real não foi vista.
@@ -69,4 +69,4 @@ Os textos vindos da planilha entram na página por `textContent` (não por HTML)
 
 ## Limites desta leitura
 
-Análise estática dos dois arquivos, comparada com o código versionado do [Painel dos servidores](../../painel-servidores/README.md) e do [Gerenciador de Diplomas](../../emissao-diplomas/README.md). Não houve execução no Apps Script nem no navegador, acesso às planilhas, ao Drive ou às implantações, nem leitura do formulário e do gerenciador do BUSP. Nenhum teste é declarado aprovado.
+Análise estática dos dois arquivos, comparada com o código versionado do [Painel dos servidores](../../painel-servidores/README.md) e do [Gerenciador de Diplomas](../../emissao-diplomas/README.md). Não houve execução no Apps Script nem no navegador, acesso às planilhas, ao Drive ou às implantações, nem leitura do formulário e do gerenciador do BUSP, que chegaram depois e estão documentados nas próprias pastas. Nenhum teste é declarado aprovado.

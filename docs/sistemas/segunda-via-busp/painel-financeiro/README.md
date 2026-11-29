@@ -6,7 +6,7 @@
 
 ## Para que serve
 
-É a página do Serviço Técnico de Apoio Financeiro (chamado no código de "Financeiro" e, pela equipe, de contabilidade) no meio do processo da [2ª via do BUSP](../README.md). Depois que o aluno pede a 2ª via e paga a taxa, o pedido fica com o status `Aguardando Serviço Técnico de Apoio Financeiro`. A pessoa do Financeiro abre este painel, confere o comprovante do aluno, faz o recolhimento da taxa e anexa dois arquivos: o **Recibo** e o **Recolhimento**. Ao confirmar, o painel:
+É a página do Serviço Técnico de Apoio Financeiro (chamado no código de "Financeiro" e, pela equipe, de contabilidade) no meio do processo da [2ª via do BUSP](../README.md). Quando o aluno pede a 2ª via por Perda/Extravio, o formulário grava o pedido com o status `Aguardando Serviço Técnico de Apoio Financeiro` e manda um e-mail ao Financeiro com o link deste painel. A pessoa do Financeiro gera o QR Code/código Pix da taxa e o manda ao aluno **fora do sistema**. Depois do pagamento, abre este painel e anexa dois arquivos ao pedido: o **Recibo** e o **Recolhimento**. Ao confirmar, o painel:
 
 1. guarda os dois arquivos na pasta do pedido no Drive;
 2. manda ao aluno um e-mail com os dois arquivos anexados, dizendo que o pedido está em emissão;
@@ -25,7 +25,7 @@
 | Registro de quem confirmou (auditoria) | **não existe** ([R10](RISCOS_E_ACHADOS.md#r10)) |
 | Testes automatizados | **não existem** |
 | Identidade visual GRADIP, tema e Central de Ajuda | **fora do escopo** por decisão de 29/11/2026 |
-| Formulário dos alunos e gerenciador da equipe | **fora do repositório**; contratos conhecidos em [CONTRATOS_ENTRE_AS_PECAS.md](../CONTRATOS_ENTRE_AS_PECAS.md) |
+| Formulário dos alunos e gerenciador da equipe | **documentados** em [formulario/](../formulario/README.md) e [gerenciador/](../gerenciador/README.md); contratos entre as peças em [CONTRATOS_ENTRE_AS_PECAS.md](../CONTRATOS_ENTRE_AS_PECAS.md) |
 
 ## Documentos
 
@@ -39,6 +39,7 @@
 | [AJUDA.md](AJUDA.md) | guia de uso para quem trabalha no Financeiro, em linguagem de quem usa |
 | [HOMOLOGACAO.md](HOMOLOGACAO.md) | o que foi verificado (só leitura do código) e roteiro de testes para uma cópia |
 | [../MODELO_DE_DADOS.md](../MODELO_DE_DADOS.md) | planilha do BUSP, abas `Pedidos` e `Permissoes`, pastas |
+| [../FLUXO_COMPLETO.md](../FLUXO_COMPLETO.md) | o caminho de cada caso pelas três peças, com todos os e-mails |
 
 ## Versões
 

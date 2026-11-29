@@ -51,7 +51,7 @@ Achados da leitura do código entregue em 29/11/2026 ([inventário](INVENTARIO_L
 
 **Onde:** `confirmarPedido`: a linha é achada no passo 4 e reutilizada nos passos 12 e na reversão.
 
-**Cenário:** entre a reserva e a gravação final passam o upload, a criação dos arquivos e o envio do e-mail, sem trava ativa. Se nesse intervalo alguém ordenar a aba `Pedidos`, apagar ou inserir uma linha acima (à mão, ou o gerenciador, que é outro projeto e não respeita a trava deste), o número da linha passa a apontar para outro pedido.
+**Cenário:** entre a reserva e a gravação final passam o upload, a criação dos arquivos e o envio do e-mail, sem trava ativa. Se nesse intervalo alguém ordenar a aba `Pedidos`, apagar ou inserir uma linha acima, o número da linha passa a apontar para outro pedido. O formulário e o gerenciador não fazem isso (o formulário só acrescenta linhas no fim, e o gerenciador não mexe em linhas); o risco vem de edição manual na planilha, ou de um filtro que ordene a aba.
 
 **Efeito:** links, data e `Pendente de Emissão` gravados na linha de **outro aluno**, ou a reversão devolvendo outro pedido para `Aguardando…`. O pedido certo fica em `PROCESSANDO…` (R2).
 
@@ -104,13 +104,13 @@ Achados da leitura do código entregue em 29/11/2026 ([inventário](INVENTARIO_L
 <a id="r8"></a>
 ### R8. Status comparado de jeitos diferentes pelas peças (média)
 
-**Onde:** o Financeiro compara exatamente; o Painel dos servidores compara em minúsculas.
+**Onde:** o Financeiro, o formulário e o gerenciador comparam exatamente; o Painel dos servidores compara em minúsculas.
 
-**Cenário:** se o formulário ou o gerenciador gravar o status com outra grafia (`Aguardando serviço técnico de apoio financeiro`, sem acento, com espaço duplo), o Painel dos servidores ainda conta o pedido no selo amarelo, mas o painel do Financeiro **não o lista**.
+**Cenário:** as três peças usam hoje textos de status idênticos ([modelo de dados](../MODELO_DE_DADOS.md#valores-da-coluna-status)). Mas se alguém corrigir um status à mão com outra grafia (`Aguardando serviço técnico de apoio financeiro`, sem acento, com espaço duplo), o Painel dos servidores ainda conta o pedido no selo amarelo, e o painel do Financeiro **não o lista**.
 
 **Efeito:** a equipe vê "1 aguardando financeiro" e o Financeiro vê "Nenhum pedido pendente".
 
-**Correção possível:** uma só função de normalização do status (minúsculas, sem acento, espaços colapsados) usada por todas as peças; conferir as grafias que o formulário e o gerenciador gravam ([contratos](../CONTRATOS_ENTRE_AS_PECAS.md#4-o-que-falta-conferir-no-formulário-e-no-gerenciador)).
+**Correção possível:** uma só função de normalização do status (minúsculas, sem acento, espaços colapsados) usada por todas as peças ([contratos C3 e D2](../CONTRATOS_ENTRE_AS_PECAS.md#4-divergências-entre-as-peças)).
 
 <a id="r9"></a>
 ### R9. Painel dos servidores lê a planilha pela posição (média)
@@ -121,7 +121,7 @@ Achados da leitura do código entregue em 29/11/2026 ([inventário](INVENTARIO_L
 
 **Efeito:** contagem zerada ou errada no card "2ª Via do BUSP", sem erro na tela (a falha vai só para o log).
 
-**Correção possível:** no Painel dos servidores, achar a aba pelo nome e as colunas pelo título. Até lá, manter `Pedidos` como primeira aba e `Nome`/`Status` em D/I ([contratos C9–C10](../CONTRATOS_ENTRE_AS_PECAS.md#2-contratos-que-o-painel-dos-servidores-impõe)).
+**Correção possível:** no Painel dos servidores, achar a aba pelo nome e as colunas pelo título. Até lá, manter `Pedidos` como primeira aba e `Nome`/`Status` em D/I ([contratos C10–C11](../CONTRATOS_ENTRE_AS_PECAS.md#2-contratos-que-o-painel-dos-servidores-impõe)).
 
 <a id="r10"></a>
 ### R10. Não registra quem confirmou (média)
@@ -139,9 +139,9 @@ Achados da leitura do código entregue em 29/11/2026 ([inventário](INVENTARIO_L
 
 **Onde:** `obterEmailsPorPerfil_` lê as colunas A a D da linha 2 até a última linha da aba `Permissoes`.
 
-**Cenário:** a lista fica dentro da planilha do BUSP, fora da planilha comum `PERMISSOES_DE_ACESSO`. Quem pode editar a planilha do BUSP (formulário, gerenciador, equipe) pode dar acesso ao painel do Financeiro. O comentário fala em "Tabela 1"; se outra tabela estiver abaixo, nas mesmas colunas, as linhas dela também valem.
+**Cenário:** a lista fica dentro da planilha do BUSP, fora da planilha comum `PERMISSOES_DE_ACESSO`. Quem pode editar a planilha do BUSP (a equipe e a conta que executa as peças) pode dar acesso ao painel do Financeiro. A mesma lista decide com quem o formulário compartilha a pasta de cada pedido ([formulário](../formulario/FLUXOS_E_REGRAS.md#4-enviar-o-pedido)). Pelo código do formulário, a aba tem a "Tabela 1" em A a D e a "Tabela 2" **ao lado**, em F e G (o e-mail que recebe o aviso de pedido novo, na célula F2); a Tabela 2 não entra na leitura. Só uma tabela **abaixo** da Tabela 1, nas mesmas colunas, seria lida também.
 
-**Efeito:** acesso concedido sem passar pela lista oficial; possível acesso indevido se outra tabela tiver um e-mail na coluna C e `Financeiro` na D.
+**Efeito:** acesso concedido sem passar pela lista oficial; possível acesso indevido se alguém escrever, abaixo da Tabela 1, um e-mail na coluna C e `Financeiro` na D.
 
 **Correção possível:** mover a lista para uma aba própria em `PERMISSOES_DE_ACESSO` (como os outros sistemas) ou limitar a leitura à tabela 1 por título; conferir o layout atual da aba.
 
@@ -172,7 +172,7 @@ Achados da leitura do código entregue em 29/11/2026 ([inventário](INVENTARIO_L
 
 **Onde:** `obterPedidosProcessados` e `renderizarLista`.
 
-**Cenário:** a aba só lista `Pendente de Emissão`. Quando o gerenciador avança o pedido, ele some dali. O servidor manda os links do Recibo e do Recolhimento de cada pedido, que a página não mostra. O CPF de todos os pendentes vai ao navegador ao abrir a página, embora só apareça no detalhe.
+**Cenário:** a aba só lista `Pendente de Emissão`. Quando o gerenciador marca o pedido como `Emitido`, ele some dali. O servidor manda os links do Recibo e do Recolhimento de cada pedido, que a página não mostra. O CPF de todos os pendentes vai ao navegador ao abrir a página, embora só apareça no detalhe.
 
 **Efeito:** o Financeiro não tem um histórico do que confirmou; dados pessoais e links trafegam sem uso.
 
@@ -197,17 +197,17 @@ Achados da leitura do código entregue em 29/11/2026 ([inventário](INVENTARIO_L
 
 **Onde:** link "Ver comprovante de pagamento do aluno" (`Anexo do Aluno`).
 
-**Cenário:** o script roda como a conta institucional, mas o link é aberto pelo navegador com a conta da pessoa do Financeiro. Ela só vê o comprovante se tiver permissão no arquivo ou na pasta. Como essa permissão é dada **não está no código** (a conferir). O valor da célula vai direto para o `href`, sem conferir se é um endereço `https://`.
+**Cenário:** o script roda como a conta institucional, mas o link é aberto pelo navegador com a conta da pessoa do Financeiro. O formulário atual não pede mais comprovante em Perda/Extravio: o link só aparece em linhas antigas ou preenchidas à mão ([contratos D6](../CONTRATOS_ENTRE_AS_PECAS.md#4-divergências-entre-as-peças)). Para os pedidos novos, o formulário compartilha a **pasta do pedido** como leitor com cada pessoa de perfil `Financeiro`, no momento do pedido ([F7](../formulario/RISCOS_E_ACHADOS.md#f7)); quem entrar no Financeiro depois não recebe as pastas antigas. O valor da célula vai direto para o `href`, sem conferir se é um endereço `https://`.
 
-**Efeito:** "Você precisa de acesso" ao abrir o comprovante, se a permissão não existir; ou pastas de alunos compartilhadas com mais gente do que o necessário, se a permissão for dada na pasta raiz.
+**Efeito:** "Você precisa de acesso" ao abrir um comprovante antigo, se a permissão não existir; uma pessoa nova no Financeiro não abre as pastas dos pedidos anteriores à entrada dela.
 
-**Correção possível:** conferir como a permissão é dada hoje; aceitar só links `https://drive.google.com/`.
+**Correção possível:** na reescrita, tirar o link de comprovante (ou renomeá-lo) e aceitar só links `https://drive.google.com/`; compartilhar pelo perfil, não pessoa a pessoa.
 
 <a id="r17"></a>
 ### R17. Textos que não batem com o status (baixa)
 
 - O e-mail diz "Serviço de Apoio Financeiro"; o status diz "Serviço **Técnico** de Apoio Financeiro".
 - O e-mail diz "Em emissão pelo Serviço de Graduação" quando o status é `Pendente de Emissão`.
-- A saudação usa o primeiro nome do campo `Nome` da planilha. Se a pessoa usa nome social e ele está registrado em outro lugar, o e-mail não o usa (a conferir com o formulário).
+- A saudação usa o primeiro nome do campo `Nome` da planilha, que é o nome digitado pelo aluno no formulário (ou trazido do cadastro central). Se o aluno usa nome social e ele não é o que foi digitado, o e-mail não o usa.
 
 **Correção possível:** revisar os textos com o Serviço de Graduação na reescrita.

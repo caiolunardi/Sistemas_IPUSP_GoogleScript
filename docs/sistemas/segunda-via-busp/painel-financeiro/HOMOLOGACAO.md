@@ -7,7 +7,7 @@
 | Leitura completa de `Codigo.gs` e `DashboardFinanceiro.html` | leitura estática dos arquivos entregues (hashes no [inventário](INVENTARIO_LEGADO.md)) | fluxos, regras e 17 achados documentados |
 | Títulos da aba `Pedidos` × posições do Painel dos servidores | comparação com o [`Code.gs` do Painel dos servidores](../../../../sistemas/painel-servidores/src/Code.gs) | `Nome` e `Status` aparecem como 4º e 9º títulos no código do Financeiro, as mesmas posições D e I do painel; a ordem real da planilha **não** foi conferida |
 | Pasta do aluno compartilhada com o Diplomas | comparação com o [`DiplomasBackend.gs`](../../../../sistemas/emissao-diplomas/src/DiplomasBackend.gs) | o Diplomas cita o BUSP como usuário do mesmo índice de pastas por Nº USP; o painel do Financeiro só lê a pasta do pedido |
-| Formulário e gerenciador do BUSP | — | **não verificados**: código não recebido |
+| Títulos da aba `Pedidos` e textos de status × formulário e gerenciador do BUSP | comparação das constantes dos três códigos | idênticos; o roteiro das outras peças está na homologação do [formulário](../formulario/HOMOLOGACAO.md) e do [gerenciador](../gerenciador/HOMOLOGACAO.md) |
 
 **Não houve** execução no Apps Script, teste no navegador, acesso às planilhas, ao Drive, às implantações ou ao manifesto. Nenhum teste é declarado aprovado.
 
@@ -17,7 +17,7 @@ Para quando o painel for reescrito ou migrado, ou para conferir o comportamento 
 
 ### Preparação
 
-1. Cópia vazia da planilha do BUSP com as abas `Pedidos` e `Permissoes`, preenchidas com os [CSVs fictícios](../dados-ficticios/README.md).
+1. Cópia vazia da planilha do BUSP com as abas `Pedidos` e `Permissoes`, preenchidas com os [CSVs fictícios](../dados-ficticios/README.md). A mesma cópia serve para o formulário e o gerenciador.
 2. Pasta raiz de teste, com subpastas fictícias `Aluno Teste 0N / BUSP / <pedido>`; os IDs dessas pastas vão na coluna `ID Pasta Pedido` da cópia, no lugar dos marcadores `PASTA_TESTE_0N`.
 3. Cópia do projeto com os IDs da planilha e da pasta de teste (nunca os reais).
 4. Na cópia da aba `Permissoes`, troque o e-mail fictício da linha 2 pelo seu `@usp.br`, e na linha do pedido usado para o e-mail o e-mail fictício pelo da sua caixa de teste.

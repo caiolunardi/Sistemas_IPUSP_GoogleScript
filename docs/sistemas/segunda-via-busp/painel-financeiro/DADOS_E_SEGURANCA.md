@@ -15,9 +15,9 @@ Modelo: [SYSTEM_SECURITY_TEMPLATE.md](../../../seguranca/SYSTEM_SECURITY_TEMPLAT
 | Categoria | Exemplo abstrato | Finalidade | Origem | Destino | Persistência | Classe |
 |---|---|---|---|---|---|---|
 | Identificação do aluno | nome, Nº USP | identificar o pedido | aba `Pedidos` | tela do Financeiro; nome nos arquivos e no e-mail | planilha do BUSP | Pessoal |
-| CPF do aluno | `111.111.111-11` (fictício) | conferência do recolhimento pelo Financeiro (a confirmar) | aba `Pedidos` | **navegador**, para todos os pedidos pendentes; mostrado no detalhe | planilha do BUSP | Pessoal/restrito |
+| CPF do aluno | `111.111.111-11` (fictício) | geração do recibo e do recolhimento (pelo texto do e-mail que o formulário manda ao Financeiro) | aba `Pedidos` | **navegador**, para todos os pedidos pendentes; mostrado no detalhe | planilha do BUSP | Pessoal/restrito |
 | E-mail do aluno | `aluno.teste.01@exemplo.invalid` | mandar o Recibo e o Recolhimento | aba `Pedidos` | só servidor (não vai ao navegador) | planilha do BUSP | Pessoal |
-| Comprovante de pagamento do aluno | link de arquivo no Drive | conferência pelo Financeiro | aba `Pedidos` (`Anexo do Aluno`) | navegador (link) | Drive | Pessoal/financeiro |
+| Comprovante de pagamento do aluno (só em linhas antigas) | link de arquivo no Drive | conferência pelo Financeiro, quando o formulário pedia o comprovante | aba `Pedidos` (`Anexo do Aluno`) | navegador (link) | Drive | Pessoal/financeiro |
 | Observações | texto livre | contexto do pedido | aba `Pedidos` | navegador | planilha do BUSP | Pessoal (pode conter qualquer coisa) |
 | Recibo e Recolhimento | PDF ou imagem | comprovar o recolhimento da taxa | upload do Financeiro | pasta do pedido no Drive; anexos no e-mail ao aluno; links na planilha (e no navegador, sem uso) | Drive, planilha, caixa do aluno, enviados da conta institucional | Pessoal/financeiro |
 | Datas | data do pedido, data da confirmação | ordem e controle | aba `Pedidos` | navegador | planilha do BUSP | Operacional |
@@ -33,7 +33,7 @@ Modelo: [SYSTEM_SECURITY_TEMPLATE.md](../../../seguranca/SYSTEM_SECURITY_TEMPLAT
 | Cadastro central de alunos | Sheets | `PLANILHA_ALUNOS` | ID literal **sem uso** | Não | nenhum |
 | Marcas IP e USP | imagens | — | URLs do servidor `datagrad` do IP | Sim | cabeçalho da página |
 
-Outros sistemas que usam a mesma planilha: o Painel dos servidores (leitura, pela chave `SEGUNDA_VIA_BUSP`), o formulário dos alunos e o gerenciador do BUSP (fora do repositório). Ver [modelo de dados](../MODELO_DE_DADOS.md) e [contratos](../CONTRATOS_ENTRE_AS_PECAS.md).
+Outros sistemas que usam a mesma planilha: o Painel dos servidores (leitura, pela chave `SEGUNDA_VIA_BUSP`), o [formulário dos alunos](../formulario/DADOS_E_SEGURANCA.md) e o [gerenciador do BUSP](../gerenciador/DADOS_E_SEGURANCA.md), cujo código também está fora do Git. Além do que este painel mostra, o Financeiro recebe do formulário, por e-mail, o nome, o Nº USP, o CPF e o e-mail de cada pedido de Perda/Extravio. Ver [modelo de dados](../MODELO_DE_DADOS.md) e [contratos](../CONTRATOS_ENTRE_AS_PECAS.md).
 
 ## 4. Web App
 
@@ -65,7 +65,7 @@ Não há Script Properties no código recebido. Ver [R13](RISCOS_E_ACHADOS.md#r1
 ## 7. Compartilhamento e acesso
 
 - Planilha do BUSP: precisa ser editável pela conta que executa o painel. Quem mais pode editá-la pode também mudar a aba `Permissoes` e, com isso, o acesso ao painel ([R11](RISCOS_E_ACHADOS.md#r11)). Permissões reais não conferidas.
-- Pasta raiz e pastas dos pedidos: a conta que executa cria os arquivos. Para abrir o comprovante do aluno pelo link, a pessoa do Financeiro precisa de permissão no Drive com a própria conta; como isso é dado hoje **não foi conferido** ([R16](RISCOS_E_ACHADOS.md#r16)).
+- Pasta raiz e pastas dos pedidos: a conta que executa cria os arquivos. O formulário compartilha a pasta de cada pedido de Perda/Extravio como leitor com as pessoas de perfil `Financeiro`, no momento do pedido; não há revogação ([F7](../formulario/RISCOS_E_ACHADOS.md#f7)). Para abrir um comprovante antigo pelo link, a pessoa precisa de permissão no arquivo com a própria conta ([R16](RISCOS_E_ACHADOS.md#r16)).
 - Lista de acesso: descrever por papel ("pessoas do Serviço Técnico de Apoio Financeiro"); a revisão periódica da aba `Permissoes` é com o Serviço de Graduação.
 
 ## 8. Dados de teste
@@ -80,7 +80,7 @@ Não há Script Properties no código recebido. Ver [R13](RISCOS_E_ACHADOS.md#r1
 - Finalidade observada: comprovar ao aluno e ao Serviço de Graduação o recolhimento da taxa da 2ª via do BUSP.
 - Base legal: `A VALIDAR INSTITUCIONALMENTE`.
 - Retenção de Recibo, Recolhimento, comprovante e CPF: `A VALIDAR INSTITUCIONALMENTE`.
-- Compartilhamento externo ao Serviço de Graduação: o Serviço Técnico de Apoio Financeiro vê nome, Nº USP, CPF, comprovante e observações de todos os pedidos pendentes. Se ele precisa do CPF para o recolhimento: `A VALIDAR INSTITUCIONALMENTE`.
+- Compartilhamento externo ao Serviço de Graduação: o Serviço Técnico de Apoio Financeiro vê nome, Nº USP, CPF, comprovante (em linhas antigas) e observações de todos os pedidos pendentes, recebe por e-mail os dados de cada pedido novo e lê as pastas dos pedidos de Perda/Extravio. Se ele precisa do CPF para o recolhimento: `A VALIDAR INSTITUCIONALMENTE`.
 - Dados de alto impacto: CPF e comprovantes de pagamento.
 
 ## 10. Incidentes
@@ -90,7 +90,7 @@ Não há Script Properties no código recebido. Ver [R13](RISCOS_E_ACHADOS.md#r1
 
 ## 11. Exceções
 
-- Lista de acesso fora de `PERMISSOES_DE_ACESSO` e perfil `Financeiro` fora do par `LEITOR`/`ADMINISTRADOR` ([contratos D3](../CONTRATOS_ENTRE_AS_PECAS.md#3-divergências-já-vistas-entre-as-peças-conhecidas)).
+- Lista de acesso fora de `PERMISSOES_DE_ACESSO` e perfil `Financeiro` fora do par `LEITOR`/`ADMINISTRADOR` ([contratos D3](../CONTRATOS_ENTRE_AS_PECAS.md#4-divergências-entre-as-peças)).
 - IDs literais no código, sem `ID_INDEX` ([R13](RISCOS_E_ACHADOS.md#r13)).
 - Sem identidade visual GRADIP e sem Central de Ajuda, por decisão do responsável de 29/11/2026 (migração para o novo portal).
 

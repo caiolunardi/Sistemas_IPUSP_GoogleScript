@@ -14,8 +14,8 @@ Não há Script Properties. A configuração está em constantes no topo do `Cod
 
 A planilha do BUSP precisa ter:
 
-- a aba `Pedidos` com os 15 títulos da [tabela](../MODELO_DE_DADOS.md#2-aba-pedidos), escritos exatamente assim;
-- a aba `Permissoes` com Nº USP, nome, e-mail e perfil nas colunas A a D, a partir da linha 2.
+- a aba `Pedidos` com os títulos da [tabela](../MODELO_DE_DADOS.md#2-aba-pedidos), escritos exatamente assim (o formulário e o gerenciador usam os mesmos títulos);
+- a aba `Permissoes` com Nº USP, nome, e-mail e perfil nas colunas A a D, a partir da linha 2. Ao lado, na célula F2, fica o e-mail que recebe o aviso de cada pedido novo; quem lê essa célula é o formulário ([manual do formulário](../formulario/MANUAL_OPERACAO.md#para-onde-vai-o-aviso-de-perdaextravio)).
 
 **Não renomeie** os títulos `Recibo (link)`, `Recolhimento (link)` e `Data Confirmação Financeiro`: sem eles o aluno recebe o e-mail e a confirmação falha depois ([R1](RISCOS_E_ACHADOS.md#r1)). **Não mova** a aba `Pedidos` da primeira posição nem as colunas `Nome` (D) e `Status` (I): o Painel dos servidores depende disso ([R9](RISCOS_E_ACHADOS.md#r9)).
 
@@ -26,9 +26,9 @@ A planilha do BUSP precisa ter:
 3. Para tirar: apague a linha da pessoa.
 4. Vale na próxima vez que a pessoa abrir ou recarregar o painel. Não é preciso publicar nova versão.
 
-Não coloque nada abaixo da tabela nas colunas A a D: o painel lê até a última linha da aba ([R11](RISCOS_E_ACHADOS.md#r11)).
+Não coloque nada abaixo da tabela nas colunas A a D: o painel lê até a última linha da aba ([R11](RISCOS_E_ACHADOS.md#r11)). A tabela das colunas F e G pode ficar onde está.
 
-A pessoa também precisa conseguir abrir o comprovante do aluno no Drive com a própria conta ([R16](RISCOS_E_ACHADOS.md#r16)); como isso é feito hoje está a confirmar.
+A mesma lista vale para o Drive: o formulário compartilha a pasta de cada pedido novo de Perda/Extravio, como leitor, com as pessoas de perfil `Financeiro` naquele momento. Quem entra depois não recebe as pastas dos pedidos anteriores; quem sai continua com acesso às que já recebeu. Ao tirar alguém, retire também esse acesso no Drive ([F7](../formulario/RISCOS_E_ACHADOS.md#f7)).
 
 ## 4. Problemas comuns
 
@@ -67,6 +67,10 @@ Os dois arquivos juntos podem passar do limite de anexos do e-mail ([R5](RISCOS_
 ### Os pedidos aparecem fora de ordem
 
 É um defeito conhecido da ordenação ([R6](RISCOS_E_ACHADOS.md#r6)). Até a correção, o Financeiro deve olhar a data de cada cartão, não a posição.
+
+### O Financeiro não recebeu o aviso de um pedido novo
+
+O aviso sai do formulário, não deste painel. Confira a célula F2 da aba `Permissoes` e siga o [manual do formulário](../formulario/MANUAL_OPERACAO.md#o-financeiro-não-recebeu-o-aviso-de-um-pedido-de-perdaextravio). O pedido aparece no painel mesmo sem o aviso.
 
 ### O Painel dos servidores mostra "aguardando financeiro" e o Financeiro não vê nada
 

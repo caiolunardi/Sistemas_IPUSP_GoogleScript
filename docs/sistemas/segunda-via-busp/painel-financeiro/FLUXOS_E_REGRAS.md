@@ -31,7 +31,7 @@ Regras: o e-mail é comparado em minúsculas e sem espaços nas pontas; o perfil
 
 ### Já processados
 
-- Entram as linhas com `Status` exatamente igual a `Pendente de Emissão`. Quando a equipe avança o pedido para outro status (a conferir no gerenciador), ele **sai** desta aba: ela mostra o que espera emissão, não o histórico completo ([R14](RISCOS_E_ACHADOS.md#r14)).
+- Entram as linhas com `Status` exatamente igual a `Pendente de Emissão`. Quando a equipe marca o pedido como emitido no gerenciador (status `Emitido`), ele **sai** desta aba: ela mostra o que espera emissão, não o histórico completo ([R14](RISCOS_E_ACHADOS.md#r14)).
 - Leva ao navegador: `ID`, `Nome`, `NUSP`, data da confirmação, link do Recibo e link do Recolhimento. Os dois links **não são mostrados** na tela.
 - Ordem: decrescente pelo texto da data da confirmação (mesmo problema de ordem).
 - É carregada na primeira vez que a aba é aberta e de novo depois de cada confirmação.
@@ -60,7 +60,7 @@ No servidor, nesta ordem:
 
 **Reversão.** Qualquer erro dos passos 6 a 12 cai no mesmo tratamento: pega a trava (até 15 s), grava de novo `Aguardando Serviço Técnico de Apoio Financeiro` e repassa o erro original para a tela. Se essa reversão falhar, ou se a execução for interrompida antes dela, o pedido fica em `PROCESSANDO…` ([R2](RISCOS_E_ACHADOS.md#r2)). A reversão não apaga arquivos criados nem desfaz o e-mail.
 
-**Concorrência.** A trava do passo 3 é do próprio projeto: impede que duas pessoas do Financeiro confirmem o mesmo pedido ao mesmo tempo, mas não alcança o formulário nem o gerenciador, que são outros projetos. A proteção contra eles é só o status `PROCESSANDO…`. Entre os passos 5 e 12 nenhuma trava está ativa, e a gravação final usa o número da linha, não o `ID` ([R3](RISCOS_E_ACHADOS.md#r3)).
+**Concorrência.** A trava do passo 3 é do próprio projeto: impede que duas pessoas do Financeiro confirmem o mesmo pedido ao mesmo tempo, mas não alcança o formulário nem o gerenciador, que são outros projetos. A proteção contra eles é o próprio status: nenhum dos dois age em pedidos `Aguardando…` ou `PROCESSANDO…` ([contrato C9](../CONTRATOS_ENTRE_AS_PECAS.md#1-contratos-da-aba-pedidos)). Entre os passos 5 e 12 nenhuma trava está ativa, e a gravação final usa o número da linha, não o `ID` ([R3](RISCOS_E_ACHADOS.md#r3)).
 
 ## 5. E-mail ao aluno
 
@@ -91,7 +91,7 @@ Equipe do Serviço de Graduação.
 
 - A saudação usa a hora do relógio do **projeto** (0–11 h "Bom dia", 12–17 h "Boa tarde", 18–23 h "Boa noite"), não a constante `TIMEZONE` ([R7](RISCOS_E_ACHADOS.md#r7)).
 - O primeiro nome é o trecho do `Nome` antes do primeiro espaço.
-- O painel não manda e-mail ao Financeiro nem à equipe. Quem avisa o Financeiro de pedido novo **não está neste código** (a conferir no formulário e no gerenciador).
+- O painel não manda e-mail ao Financeiro nem à equipe. O aviso de pedido novo ao Financeiro sai do formulário, por e-mail ao endereço da célula F2 da aba `Permissoes` ([formulário](../formulario/FLUXOS_E_REGRAS.md#7-e-mail-ao-financeiro-só-perdaextravio)). O Pix da taxa vai do Financeiro ao aluno fora do sistema.
 
 ## 6. Regras de arquivo
 
@@ -107,7 +107,7 @@ Equipe do Serviço de Graduação.
 ## 7. Situações do pedido vistas pelo painel
 
 ```text
-            (formulário ou gerenciador — a conferir)
+                 formulário (Perda/Extravio)
                             │
                             ▼
   Aguardando Serviço Técnico de Apoio Financeiro ◄──────┐
@@ -116,7 +116,7 @@ Equipe do Serviço de Graduação.
                       PROCESSANDO… ──────────────────────┘
                             │ passo 12 concluído
                             ▼
-                   Pendente de Emissão ──► (gerenciador — a conferir)
+                   Pendente de Emissão ──► Emitido (gerenciador)
 ```
 
 Se a reversão falhar, o pedido para em `PROCESSANDO…`, um estado que nenhuma tela mostra.
