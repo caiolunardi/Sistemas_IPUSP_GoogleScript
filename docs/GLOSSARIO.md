@@ -16,8 +16,13 @@ Termos que aparecem na documentação e nas telas, para quem não é do Serviço
 | **PSA, PSC, PSE, PST** | Os quatro departamentos do IP: Psicologia da Aprendizagem, do Desenvolvimento e da Personalidade (PSA), Psicologia Clínica (PSC), Psicologia Experimental (PSE) e Psicologia Social e do Trabalho (PST). São também as abas da planilha da grade. |
 | **Interdepartamentais / Outras Unidades** | Abas da grade para disciplinas de mais de um departamento e para as oferecidas por outras unidades da USP. |
 | **Secretarias** | Secretarias dos departamentos, que preenchem dia, horário e sala na planilha da grade. |
-| **BUSP** | Bilhete Único USP, o cartão de transporte dos alunos. O Serviço de Graduação recebe os pedidos de 2ª via. |
-| **Intercambistas** | Alunos de outras universidades em intercâmbio no IP, com formulário próprio de inclusão e exclusão de disciplinas. |
+| **BUSP** | Bilhete Único USP, o cartão de transporte dos alunos. O Serviço de Graduação recebe os pedidos de 2ª via ([processo](sistemas/segunda-via-busp/README.md)). |
+| **Serviço Técnico de Apoio Financeiro** | Setor que cuida da parte financeira (chamado no código de "Financeiro" e, pela equipe, de contabilidade). Na 2ª via do BUSP por perda ou extravio, recebe o aviso de pedido novo, manda ao aluno o Pix da taxa e, depois do pagamento, anexa o Recibo e o Recolhimento no [painel do Financeiro](sistemas/segunda-via-busp/painel-financeiro/README.md). |
+| **Recibo e Recolhimento (BUSP)** | Os dois comprovantes que o Serviço Técnico de Apoio Financeiro anexa a cada pedido de 2ª via do BUSP. Vão por e-mail ao aluno e ficam na pasta do pedido. |
+| **Protocolo (BUSP)** | Os 8 primeiros caracteres do identificador do pedido de 2ª via do BUSP, mostrados ao aluno na tela de confirmação. É o começo do `ID` na planilha e do nome da pasta do pedido; o gerenciador da equipe não o mostra. |
+| **Casos da 2ª via do BUSP** | Defeito no cartão (só no balcão, sem pedido online), Roubo/Furto (com B.O., analisado pela equipe) e Perda/Extravio (com taxa paga por Pix, passa pelo Serviço Técnico de Apoio Financeiro). |
+| **Intercambistas** | Alunos de outras universidades em intercâmbio no IP, com formulário próprio de inclusão e exclusão de disciplinas ([processo](sistemas/matricula-intercambistas/README.md)). |
+| **Protocolo (Intercambistas)** | Número `INT-aaaammddhhmmss-NNN` que o formulário dos intercambistas mostra na tela ao fim do envio. É o mesmo em todas as disciplinas do envio; não vem no e-mail e o gerenciador não o mostra. |
 
 ## Vida acadêmica
 
@@ -37,6 +42,7 @@ Termos que aparecem na documentação e nas telas, para quem não é do Serviço
 | Termo | Significado |
 |---|---|
 | **Protocolo (colação)** | Número `PCG-AAAAS-NNNNN` que o Formulário de Pedido de Colação de Grau 2.0 dá a cada pedido, só depois de gravá-lo. Recebido não quer dizer deferido. |
+| **Registro ID e Versão** | Colunas que os gerenciadores de Abertura de Habilitações e de Trancamento Total acrescentam à planilha de respostas: um identificador único de cada pedido e um contador que sobe a cada gravação, para uma pessoa não salvar por cima da outra. O gerenciador dos intercambistas usa só o Registro ID. Não se editam à mão. |
 | **Chave de envio** | Código que a página do formulário gera para cada envio. Enviar de novo com a mesma chave devolve o mesmo protocolo, sem duplicar o pedido. |
 | **ADR** | *Architecture Decision Record*, registro de decisão arquitetural: documento curto que diz o que foi decidido, por quê, quais alternativas havia e quando rever. Ficam em [`arquitetura/`](arquitetura/README.md). |
 | **Google Apps Script** | Plataforma do Google para programar sobre Planilhas, Drive e Gmail. Todos os sistemas daqui são feitos nela. |

@@ -2,6 +2,8 @@
 
 **Estado:** v1.2 verificada localmente em 15/10/2026; **homologação no `/exec` pendente**. A v1.1 foi publicada no repositório no mesmo dia e o responsável funcional configurou as chaves do `ID_INDEX`. Esta página registra as diferenças, os hashes e os testes; não atesta a configuração da implantação.
 
+**Em produção (29/11/2026):** os nove arquivos em uso que o responsável entregou têm, depois de normalizar as quebras de linha, os hashes da v1.2 desta página. A v1.3 não foi implantada ([produção × repositório](PRODUCAO_X_REPOSITORIO.md#formulário-v12--v13)).
+
 ## Base recebida
 
 Arquivos do projeto Apps Script em uso, recebidos em 15/10/2026. Os originais **não** foram versionados porque tinham os IDs das planilhas literais.

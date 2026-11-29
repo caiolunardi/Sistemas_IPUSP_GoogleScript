@@ -1,0 +1,5 @@
+N. USP,Nome,Ingresso,E-mail USP,ID da Pasta,E-mail secundário
+9900001,Aluno Teste 01,2023/1,aluno.teste.01@exemplo.invalid,PASTA_ALUNO_TESTE_01,
+9900007,Aluno Teste 07,2022/1,aluno.teste.07@exemplo.invalid,,
+9900020,Aluno Teste 20,2024/1,aluno.principal.20@exemplo.invalid,,aluno.teste.20@exemplo.invalid
+9900021,Aluno Teste 21,2021/2,aluno.teste.21@exemplo.invalid,PASTA_FORA_DA_RAIZ,

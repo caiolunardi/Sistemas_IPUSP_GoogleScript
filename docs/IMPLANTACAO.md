@@ -18,14 +18,14 @@ Por isso o `clasp push` também é uma ação de produção quando o projeto tem
 |---|---|---|---|---|
 | `painel-servidores/src` | **sim** | `ID_INDEX_SPREADSHEET_ID`, `URLS_SISTEMAS_EQUIPE`; chaves no `ID_INDEX` | não | `/exec` na 1.3; editor com a 1.4 (`3de7219` + correção `a36a33f`); `36266d6` ainda não enviado. Até a 1.3, IDs reais só no clone do PC (resolvido na 1.4) |
 | `busca-alunos/src` | não | `ID_INDEX_SPREADSHEET_ID` | não | a conferir (seção 4) |
-| `trancamento-total/gerenciador/src` | não | idem | não | em uso a v1.0 (ID literal no código, segundo o README do código); a v1.1 do Git não foi implantada |
+| `trancamento-total/gerenciador/src` | não | idem | não | em uso a v1.0 (ID literal no código; conferida pelos arquivos entregues em 29/11/2026); a v1.1 do Git não foi implantada ([produção × repositório](sistemas/trancamento-total/PRODUCAO_X_REPOSITORIO.md)) |
 | `estrutura-curricular/src` | não | idem + gatilhos | não | a conferir |
 | `estrutura-curricular/planilha-grade` | não | script da planilha das secretarias | não | a conferir |
 | `painel-solicitacoes/src` | não | `ID_INDEX_SPREADSHEET_ID` | não | a conferir |
 | `grade-horaria-visual/src` | não | idem | não | a conferir |
 | `exclusao-disciplinas/formulario/src` | não | idem + `AMBIENTE` | sim | a conferir |
 | `trancamento-parcial/formulario/src` | não | idem + `AMBIENTE` | sim | a conferir |
-| `trancamento-total/formulario/src` | não | idem + `AMBIENTE` | sim | a conferir |
+| `trancamento-total/formulario/src` | não | idem + `AMBIENTE` | sim | em uso a v1.2 (arquivos entregues em 29/11/2026); a v1.3 do Git não foi implantada |
 | `abertura-habilitacoes/gerenciador/src` (21/10/2026) | **sim** (acesso "Somente eu" até a homologação) | `ID_INDEX_SPREADSHEET_ID`; chaves `ABERTURA_HABILITACOES` e `PERMISSOES_DE_ACESSO` + `AMBIENTE` | prevista ([plano](sistemas/abertura-habilitacoes/HOMOLOGACAO.md)) | em uso a v1.0 (ID literal no código, fora do repositório); a v2.0 do Git não foi implantada |
 
 Conta dona dos projetos: a institucional do Serviço de Graduação (segundo `DEVELOPMENT_LOCAL.md`). O repositório não guarda IDs de script nem de implantação, de propósito.
@@ -77,15 +77,15 @@ Projetos registrados em 26/10/2026, com o nome exatamente como está no Google. 
 | `GRADIP · Grade Horaria - Config · PRODUÇÃO` | [Grade Horaria - Config](sistemas/estrutura-curricular/README.md) (Estrutura Curricular e Grade Horária) | `ESTRUTURA_CURRICULAR` |
 | `GRADIP · Gerenciador de Abertura de Habilitações · PRODUÇÃO` | [Gerenciador de Abertura de Habilitações](sistemas/abertura-habilitacoes/README.md) | `GERENCIADOR_HABILITACOES` |
 | `GRADIP · Gerenciador de Abertura de Habilitações · HOMOLOGAÇÃO` | idem | `GERENCIADOR_HABILITACOES`, na planilha da coluna Homologação |
-| `GRADIP · Gerenciador de Trancamento Total de Matricula · PRODUÇÃO` | fora do repositório (o [gerenciador 1.1](sistemas/trancamento-total/README.md) do repositório não está implantado) | `GERENCIADOR_TRANCAMENTO_TOTAL` |
+| `GRADIP · Gerenciador de Trancamento Total de Matricula · PRODUÇÃO` | v1.0 fora do repositório; [documentado](sistemas/trancamento-total/gerenciador/README.md) (o código não confere nenhuma lista; a v1.1 do repositório não está implantada) | `GERENCIADOR_TRANCAMENTO_TOTAL` |
 | `GRADIP · Gerenciador de Trancamento Parcial de Matricula · PRODUÇÃO` | fora do repositório | `GERENCIADOR_TRANCAMENTO_PARCIAL` |
 | `GRADIP · Gerenciador de exclusão de disciplinas · PRODUÇÃO` | fora do repositório | `GERENCIADOR_EXCLUSAO_DISCIPLINAS` |
 | `GRADIP · Gerenciador de Colação de Grau e Diplomas · PRODUÇÃO` | [Gerenciador de Colação de Grau e Diplomas](sistemas/emissao-diplomas/README.md) (projeto autônomo; recebe a 4.0.0) | `EMISSAO_DIPLOMAS` |
 | `GRADIP · Gerenciador de Colação de Grau e Diplomas · HOMOLOGACAO` | idem (`AMBIENTE=homologacao`) | `EMISSAO_DIPLOMAS`, na planilha da coluna Homologação |
 | `GRADIP · Gerenciador de Colação de Grau e Diplomas · PRODUÇÃO - Vinculado` e `· HOMOLOGACAO - vinculado` | 3.x, ligados à planilha de diplomas; saem de uso depois da troca do link no Painel dos servidores | (a 3.x não confere lista) |
 | `GRADIP · Formulário de Pedido de Colação de Grau · HOMOLOGACAO` (o de produção, com o mesmo padrão, ainda a criar) | [Formulário de Pedido de Colação de Grau 2.0](sistemas/pedido-colacao-grau/README.md) (em PR; projetos novos, decisão D14; o legado continua no projeto atual até a virada) | nenhuma: formulário dos alunos, a identidade é o e-mail `@usp.br` da sessão |
-| `GRADIP · Gerenciador BUSP · PRODUÇÃO` | fora do repositório | `GERENCIADOR_BUSP` |
-| `GRADIP · Gerenciador de Matrícula dos Intercambistas · PRODUÇÃO` | fora do repositório | `GERENCIADOR_INTERCAMBISTAS` |
+| `GRADIP · Gerenciador BUSP · PRODUÇÃO` | fora do repositório; [documentado](sistemas/segunda-via-busp/gerenciador/README.md) (o código não confere nenhuma lista) | `GERENCIADOR_BUSP` |
+| `GRADIP · Gerenciador de Matrícula dos Intercambistas · PRODUÇÃO` | fora do repositório; [documentado](sistemas/matricula-intercambistas/gerenciador/README.md) (o código não confere nenhuma lista) | `GERENCIADOR_INTERCAMBISTAS` |
 
 A coluna da aba diz qual lista o sistema deveria usar; só o Painel dos servidores, a Grade Horaria - Config e o Gerenciador de Abertura de Habilitações conferem essa lista no servidor (o Gerenciador de Colação de Grau e Diplomas passa a conferir na 4.0.0, ainda não implantada). Diferenças de grafia que ainda existem no Google (`HOMOLOGACAO`, `Matricula`, `Horaria`, `exclusão` em minúsculas) ficam como estão até o responsável renomear o projeto; a documentação acompanha o nome do Google.
 
