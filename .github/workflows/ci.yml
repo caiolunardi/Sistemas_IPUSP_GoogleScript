@@ -25,7 +25,7 @@ env:
 jobs:
   varredura:
     name: Dados sensíveis
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -38,7 +38,7 @@ jobs:
 
   copias:
     name: Cópias de shared/
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -51,7 +51,7 @@ jobs:
 
   servidor:
     name: Servidor — ${{ matrix.suite }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     strategy:
       fail-fast: false
@@ -91,7 +91,7 @@ jobs:
 
   tela:
     name: Tela — ${{ matrix.suite }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
       fail-fast: false
@@ -124,7 +124,7 @@ jobs:
 
   estrutura:
     name: Estrutura Curricular (suítes sintéticas)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     defaults:
       run:
@@ -196,7 +196,7 @@ jobs:
     name: CI concluída
     if: always()
     needs: [varredura, copias, servidor, tela, estrutura]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - name: Conferir as etapas
