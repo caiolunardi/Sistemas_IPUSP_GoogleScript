@@ -1,0 +1,5 @@
+Registro ID,Versão,Nome completo,Nº USP,E-mail,Colação,Status — Dados Pessoais,Status — Histórico Escolar,Colação Antecipada?
+,,Aluna Fictícia Antecipada,9000301,aluna.antecipada@exemplo.invalid,20262,,,SIM
+,,Aluno Fictício Regular,9000302,aluno.regular@exemplo.invalid,20262,,,NÃO
+,,Aluna Fictícia Sem Resposta,9000303,aluna.semresposta@exemplo.invalid,20262,,,
+,,Aluno Fictício Antecipado Histórico,9000304,aluno.antecipado@exemplo.invalid,20262,OK,,Sim

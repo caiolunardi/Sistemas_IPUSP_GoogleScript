@@ -348,6 +348,50 @@ html[data-perfil="LEITOR"] [data-somente-admin]{ display:none !important; }
     margin-bottom:10px;
 }
 
+/* 4.2.0: filtro "Só colação antecipada" (etapas 1 a 3) e etiqueta no card */
+.filtrosLista{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:10px;
+    flex-wrap:wrap;
+}
+
+.botaoFiltro{
+    min-height:44px;
+    padding:8px 14px;
+    border:1px solid var(--gradip-border-strong);
+    border-radius:22px;
+    background:var(--gradip-surface);
+    color:var(--gradip-text);
+    font-size:13px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.botaoFiltro[aria-pressed="true"]{
+    background:var(--gradip-warning-bg);
+    border-color:var(--gradip-warning-border);
+    color:var(--gradip-warning);
+}
+
+.botaoFiltro[aria-pressed="true"]::before{
+    content:"✓ ";
+}
+
+.etiquetaAntecipada{
+    display:inline-block !important;
+    width:auto;
+    background:var(--gradip-warning-bg);
+    border:1px solid var(--gradip-warning-border);
+    color:var(--gradip-warning) !important;
+    font-weight:bold;
+    font-size:11px !important;
+    padding:2px 8px;
+    border-radius:10px;
+    margin-top:5px !important;
+}
+
 .barraSelecao{
     display:flex;
     align-items:center;
@@ -1134,6 +1178,12 @@ html[data-perfil="LEITOR"] [data-somente-admin]{ display:none !important; }
 
     <input type="text" class="caixaBusca" id="caixaBusca" placeholder="Buscar por nome ou Nº USP..." oninput="filtrarLista()">
 
+    <div class="filtrosLista" id="filtrosLista">
+        <button type="button" class="botaoFiltro" id="filtroAntecipada" aria-pressed="false" onclick="alternarFiltroAntecipada()">
+            Só colação antecipada (<span id="contadorAntecipada">0</span>)
+        </button>
+    </div>
+
     <div class="barraSelecao">
         <span class="linkSelecionarTodos" id="linkSelecionarTodos" onclick="alternarSelecaoTodos()">
             <input type="checkbox" id="checkSelecionarTodos" onclick="event.stopPropagation(); alternarSelecaoTodos()">
@@ -1400,6 +1450,11 @@ html[data-perfil="LEITOR"] [data-somente-admin]{ display:none !important; }
 
 let colacaoAtual = null;
 let abaAtual = "dados_pessoais";
+// 4.2.0: filtro "Só colação antecipada". Vale nas etapas 1 a 3 e
+// continua ligado ao trocar entre elas (o pedido de urgência anda junto
+// com o aluno); na etapa 4 o botão some e o filtro não se aplica.
+let filtroAntecipada = false;
+const ETAPAS_COM_FILTRO_ANTECIPADA = ["dados_pessoais", "historico", "colacao"];
 let alunosCarregados = [];
 let alunoAtual = null;
 let tiposDeArquivo = [];
@@ -1692,6 +1747,7 @@ function trocarAba(aba) {
     document.getElementById("botaoEmailColacao").style.display = aba === "colacao" ? "inline-block" : "none";
     document.getElementById("botaoZipOficios").style.display = aba === "diploma" ? "inline-block" : "none";
     document.getElementById("botaoAnaliseHistoricoLote").style.display = aba === "historico" ? "inline-block" : "none";
+    document.getElementById("filtrosLista").style.display = ETAPAS_COM_FILTRO_ANTECIPADA.includes(aba) ? "flex" : "none";
 
     selecionados.clear();
     atualizarBarraSelecao();
@@ -1749,26 +1805,34 @@ function receberAlunos(alunos) {
     document.getElementById("contador").textContent = alunos.length;
     document.getElementById("tituloLista").textContent = titulos[abaAtual];
     document.getElementById("subtituloLista").textContent = subtitulos[abaAtual];
+    document.getElementById("contadorAntecipada").textContent = alunos.filter(a => a.colacaoAntecipada).length;
 
-    renderizarLista(alunos);
+    renderizarLista(alunosVisiveisAtuais());
 
 }
 
 function filtrarLista() {
 
-    const termo = document.getElementById("caixaBusca").value.trim().toLowerCase();
+    renderizarLista(alunosVisiveisAtuais());
 
-    if (!termo) {
-        renderizarLista(alunosCarregados);
-        return;
-    }
+}
 
-    const filtrados = alunosCarregados.filter(a =>
-        String(a.nome).toLowerCase().includes(termo) ||
-        String(a.nUsp).toLowerCase().includes(termo)
-    );
+function filtroAntecipadaAtivo() {
+    return filtroAntecipada && ETAPAS_COM_FILTRO_ANTECIPADA.includes(abaAtual);
+}
 
-    renderizarLista(filtrados);
+function alternarFiltroAntecipada() {
+
+    filtroAntecipada = !filtroAntecipada;
+    document.getElementById("filtroAntecipada").setAttribute("aria-pressed", filtroAntecipada ? "true" : "false");
+
+    // Quem some da lista sai da seleção, para uma ação em lote nunca
+    // pegar aluno que não está na tela.
+    const visiveis = alunosVisiveisAtuais();
+    const idsVisiveis = new Set(visiveis.map(a => a.registroId));
+    Array.from(selecionados).forEach(id => { if (!idsVisiveis.has(id)) selecionados.delete(id); });
+
+    renderizarLista(visiveis);
 
 }
 
@@ -1785,7 +1849,9 @@ function renderizarLista(alunos) {
     if (alunos.length === 0) {
         const vazio = document.createElement("div");
         vazio.className = "vazio";
-        vazio.textContent = "Nenhum aluno encontrado.";
+        vazio.textContent = filtroAntecipadaAtivo()
+            ? "Nenhum aluno com pedido de colação antecipada nesta etapa."
+            : "Nenhum aluno encontrado.";
         lista.appendChild(vazio);
         atualizarBarraSelecao(alunos);
         return;
@@ -1817,6 +1883,13 @@ function renderizarLista(alunos) {
         const detalheEl = document.createElement("div");
         detalheEl.textContent = `Nº USP ${aluno.nUsp || "-"} · ${aluno.habilitacao || "-"}`;
         info.appendChild(detalheEl);
+
+        if (aluno.colacaoAntecipada && ETAPAS_COM_FILTRO_ANTECIPADA.includes(abaAtual)) {
+            const etiquetaEl = document.createElement("div");
+            etiquetaEl.className = "etiquetaAntecipada";
+            etiquetaEl.textContent = "⚡ Colação antecipada";
+            info.appendChild(etiquetaEl);
+        }
 
         if (aluno.emailEnviado) {
             const avisoEl = document.createElement("div");
@@ -1862,12 +1935,15 @@ function alternarSelecaoUm(registroId) {
 function alunosVisiveisAtuais() {
 
     const termo = document.getElementById("caixaBusca").value.trim().toLowerCase();
+    const soAntecipada = filtroAntecipadaAtivo();
 
-    if (!termo) return alunosCarregados;
+    if (!termo && !soAntecipada) return alunosCarregados;
 
     return alunosCarregados.filter(a =>
-        String(a.nome).toLowerCase().includes(termo) ||
-        String(a.nUsp).toLowerCase().includes(termo)
+        (!soAntecipada || a.colacaoAntecipada) &&
+        (!termo ||
+            String(a.nome).toLowerCase().includes(termo) ||
+            String(a.nUsp).toLowerCase().includes(termo))
     );
 
 }

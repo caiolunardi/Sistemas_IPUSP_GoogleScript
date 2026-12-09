@@ -1,4 +1,4 @@
-# Gerenciador de Colação de Grau e Diplomas — fonte 4.1.0
+# Gerenciador de Colação de Grau e Diplomas — fonte 4.2.0
 
 Web App interno do Serviço de Graduação que acompanha cada aluno da conferência dos dados pessoais até o encaminhamento do diploma (Dados Pessoais → Histórico Escolar → Colação de Grau → Emissão de Diploma), com pasta do aluno no Drive, análise automática do histórico escolar, relatórios, certificado, ofício, lista de formandos, e-mails e ações em lote.
 
@@ -13,6 +13,8 @@ Este projeto é o **Gerenciador interno**: trata registros de colação e diplom
 **Fronteira aprovada para documentação:** receber uma nova solicitação e oferecer ao aluno reutilização ou atualização de documentos anteriores pertencem ao **Formulário**, como **requisitos para a próxima reformulação**, ainda não implementados/verificados. O gerenciador permanece responsável pelo processamento administrativo, pela autorização de suas operações e pela proteção da pasta compartilhada entre diferentes colações. Ver os detalhes, limites e requisitos futuros em [Fronteira funcional com o Pedido de Colação de Grau](../../docs/sistemas/emissao-diplomas/README.md#fronteira-funcional-com-o-pedido-de-colação-de-grau).
 
 **4.0.1 (06/11/2026, em PR, não enviada ao Google):** correção de integridade. Excluir um registro não manda mais a pasta do aluno para a lixeira nem apaga o "ID da Pasta" da planilha central; a inclusão manual recusa um segundo registro do mesmo Nº USP na mesma colação, grava a linha numa chamada só e confere depois de gravar; a criação de pasta e o autocadastro temporário param quando o Nº USP está repetido na planilha central e não sobrescrevem a pasta gravada por outro sistema. Arquivos alterados: `DiplomasBackend.gs`, `DiplomasApp.html` (textos de exclusão), `DiplomasAjuda.html`; os demais idênticos à 4.0.0. Revisão: [REVISAO_4.0.1.md](../../docs/sistemas/emissao-diplomas/REVISAO_4.0.1.md).
+
+**4.2.0 (09/12/2026, em PR, não enviada ao Google):** filtro "Só colação antecipada" nas etapas Dados Pessoais, Histórico Escolar e Colação de Grau e etiqueta no card, lidos da coluna `Colação Antecipada?` da aba `Diplomas`. Só leitura. Arquivos: `DiplomasBackend.gs` (`obterAlunos` devolve `colacaoAntecipada`), `DiplomasApp.html`, `DiplomasAjuda.html` e `DiplomasAjudaUI.html` (Central de Ajuda 1.4). Notas: [`emissao-diplomas-v4.2.0.md`](../../notas-de-versao/emissao-diplomas-v4.2.0.md).
 
 **4.1.0 (10/11/2026, em PR sobre a 4.0.1, não enviada ao Google):** encaminhador dos pedidos do novo Formulário de Pedido de Colação de Grau. O formulário grava só na planilha `PEDIDOS_COLACAO` e na pasta de entrada; este gerenciador confere cada pedido recebido e com cadastro confirmado, move os documentos para a pasta do aluno, grava a linha na aba `Diplomas` (ou aplica a correção enquanto a conferência não começou) e registra o resultado na aba `ENCAMINHAMENTOS`. Roda ao abrir a página (ADMINISTRADOR) e, se o responsável instalar, num gatilho de 5 minutos. A pasta não cria mais cadastro na planilha central (D6). Arquivos: `DiplomasEncaminhador.gs` (novo), `DiplomasBackend.gs`, `DiplomasApp.html` (faixa de pendências), `DiplomasAjuda.html` e `DiplomasAjudaUI.html` (Central de Ajuda 1.3). Contrato e motivos: [ENCAMINHADOR_COLACAO.md](../../docs/sistemas/emissao-diplomas/ENCAMINHADOR_COLACAO.md).
 
@@ -48,4 +50,5 @@ Nenhum ID de planilha, script ou implantação fica no código ou nesta document
 | Versão | Alterações |
 |---|---|
 | 3.x (em uso, projeto vinculado) | Linha de base, commit `35e621e`. |
+| 4.2.0 (09/12/2026) | Filtro "Só colação antecipada" nas etapas 1 a 3. Nota: [`notas-de-versao/emissao-diplomas-v4.2.0.md`](../../notas-de-versao/emissao-diplomas-v4.2.0.md). |
 | 4.0.0 (05/11/2026, homologação parcial em 06/11/2026) | Projeto autônomo, acesso no servidor, perfis, tema GRADIP, identificação no topo, Central de Ajuda 1.1. Nota: [`notas-de-versao/emissao-diplomas-v4.0.md`](../../notas-de-versao/emissao-diplomas-v4.0.md). |

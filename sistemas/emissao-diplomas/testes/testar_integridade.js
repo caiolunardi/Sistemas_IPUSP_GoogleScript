@@ -294,5 +294,26 @@ t('concorrência: o cadastro some da central durante a criação → erro, nada 
   assert.strictEqual(gravacoes(abaCentral(amb)), 0);
 });
 
+/*==== 4.2.0: marcação de colação antecipada na lista ====*/
+
+t('lista: "Colação Antecipada?" = SIM/Sim marca o aluno; NÃO, vazio ou sem a coluna não marca; LEITOR também lê', () => {
+  const ID_D = '00000000-0000-4000-8000-00000000dddd';
+  const ID_E = '00000000-0000-4000-8000-00000000eeee';
+  const linhas = [linhaDiploma(ID_A, 'Aluna Fictícia Um', '9000001', '20262', ''), linhaDiploma(ID_B, 'Aluno Fictício Dois', '9000002', '20262', ''),
+    linhaDiploma(ID_C, 'Aluna Fictícia Três', '9000003', '20262', ''), linhaDiploma(ID_D, 'Aluno Fictício Quatro', '9000004', '20262', ''),
+    linhaDiploma(ID_E, 'Aluna Fictícia Cinco', '9000005', '20252', '')];
+  const amb = montar({ usuario: LEITOR, diplomas: linhas });
+  const aba = abaDipl(amb);
+  aba.valores[0].push('Colação Antecipada?');
+  ['SIM', ' Sim ', 'NÃO', '', 'SIM'].forEach((v, i) => aba.valores[i + 1].push(v));
+  const r = S.executar(amb, 'obterAlunos', ['20262', 'dados_pessoais']);
+  const porNome = Object.fromEntries(r.map(a => [a.nome, a.colacaoAntecipada]));
+  assert.deepStrictEqual(porNome, { 'Aluna Fictícia Um': true, 'Aluno Fictício Dois': true, 'Aluna Fictícia Três': false, 'Aluno Fictício Quatro': false });
+  assert.strictEqual(gravacoes(aba), 0, 'a leitura não grava');
+  const semColuna = montar({ diplomas: [linhaDiploma(ID_A, 'Aluna Fictícia Um', '9000001', '20262', '')] });
+  assert.strictEqual(S.executar(semColuna, 'obterAlunos', ['20262', 'dados_pessoais'])[0].colacaoAntecipada, false);
+  nenhumDadoPessoalNoLog(amb);
+});
+
 console.log(`\n${ok} ok, ${falhas} falha(s).`);
 process.exit(falhas ? 1 : 0);

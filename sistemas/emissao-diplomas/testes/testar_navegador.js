@@ -40,7 +40,8 @@ const DADOS = {
   obterColacoes: [{ valor: '20262', rotulo: '2026 — 2º semestre' }, { valor: '20261', rotulo: '2026 — 1º semestre' }],
   obterAlunos: [
     { registroId: ID(1), versao: 1, nome: 'Aluna Fictícia Um', nUsp: '9000001', habilitacao: 'Formação de Psicólogo(a) + Bacharelado', status: 'Pendente', emailEnviado: '' },
-    { registroId: ID(2), versao: 2, nome: 'Aluno Fictício Dois', nUsp: '9000002', habilitacao: 'Licenciatura', status: 'OK', emailEnviado: '' }
+    { registroId: ID(2), versao: 2, nome: 'Aluno Fictício Dois', nUsp: '9000002', habilitacao: 'Licenciatura', status: 'OK', emailEnviado: '' },
+    { registroId: ID(3), versao: 1, nome: 'Aluna Fictícia Três', nUsp: '9000003', habilitacao: 'Bacharelado', status: 'Pendente', emailEnviado: '', colacaoAntecipada: true }
   ],
   obterTiposDeArquivo: ['Histórico Escolar', 'Documento de Identidade'],
   obterDetalheAluno: {
@@ -354,6 +355,51 @@ const contraste = (a, b) => { const [x, y] = [luminancia(a), luminancia(b)].sort
     await aviso.accept();
     assert(texto === '❌ Erro: Este Nº USP não tem cadastro na planilha central de alunos.', texto);
     await contexto.close();
+  });
+
+  await t('4.2: filtro "Só colação antecipada" nas etapas 1 a 3, com busca, seleção e contraste', async () => {
+    for (const esquema of ['light', 'dark']) {
+      const { contexto, pagina, erros } = await abrir({ esquema });
+      await pagina.click('.botaoColacao');
+      await pagina.waitForFunction(() => document.querySelectorAll('.cardAluno').length === 3);
+      const nomes = () => pagina.$$eval('.cardAluno strong', e => e.map(x => x.textContent));
+      assert(await pagina.textContent('#contadorAntecipada') === '1', 'contador');
+      assert(await pagina.$$eval('.etiquetaAntecipada', e => e.length) === 1, 'etiqueta no card');
+      // seleção feita antes do filtro: quem some sai da seleção
+      await pagina.click('#checkSelecionarTodos');
+      await pagina.click('#filtroAntecipada');
+      assert(await pagina.getAttribute('#filtroAntecipada', 'aria-pressed') === 'true', 'aria-pressed');
+      assert(JSON.stringify(await nomes()) === JSON.stringify(['Aluna Fictícia Três']), JSON.stringify(await nomes()));
+      assert(await pagina.evaluate(() => selecionados.size) === 1, 'seleção ficou com aluno escondido');
+      const cores = await pagina.evaluate(() => {
+        const rgb = v => v.match(/\d+/g).slice(0, 3).map(Number);
+        const b = getComputedStyle(document.getElementById('filtroAntecipada'));
+        const e = getComputedStyle(document.querySelector('.etiquetaAntecipada'));
+        return { b: [rgb(b.color), rgb(b.backgroundColor)], e: [rgb(e.color), rgb(e.backgroundColor)], altura: document.getElementById('filtroAntecipada').getBoundingClientRect().height };
+      });
+      assert(contraste(...cores.b) >= 4.5 && contraste(...cores.e) >= 4.5, esquema + ' contraste ' + contraste(...cores.b).toFixed(2) + '/' + contraste(...cores.e).toFixed(2));
+      assert(cores.altura >= 44, 'alvo de toque ' + cores.altura);
+      await captura(pagina, 'filtro-antecipada-' + esquema);
+      // busca combina com o filtro
+      await pagina.fill('#caixaBusca', 'Um');
+      await pagina.waitForFunction(() => document.querySelector('.vazio') !== null);
+      assert(/colação antecipada/.test(await pagina.textContent('.vazio')), 'mensagem de vazio');
+      await pagina.fill('#caixaBusca', '');
+      await pagina.dispatchEvent('#caixaBusca', 'input');
+      // continua ligado ao trocar para Histórico e Colação; some no Diploma
+      for (const [aba, esperado] of [['#abaHistorico', 1], ['#abaColacao', 1], ['#abaDiploma', 3]]) {
+        await pagina.click(aba);
+        await pagina.waitForFunction(n => document.querySelectorAll('.cardAluno').length === n, esperado);
+      }
+      assert(!(await pagina.isVisible('#filtroAntecipada')), 'filtro visível no Diploma');
+      assert(await pagina.$$eval('.etiquetaAntecipada', e => e.length) === 0, 'etiqueta no Diploma');
+      await pagina.click('#abaDadosPessoais');
+      await pagina.waitForFunction(() => document.querySelectorAll('.cardAluno').length === 1);
+      await pagina.click('#filtroAntecipada');
+      await pagina.waitForFunction(() => document.querySelectorAll('.cardAluno').length === 3);
+      assert(!erros.length, erros.join('\n'));
+      await contexto.close();
+    }
   });
 
   await t('4.1: LEITOR não dispara o encaminhador nem vê a faixa', async () => {
