@@ -36,3 +36,14 @@ Os pedidos são criados **pelo formulário 2.x de homologação** com as contas 
 | [`ENCAMINHADOR_4.1.0_Central.csv`](ENCAMINHADOR_4.1.0_Central.csv) | planilha central de homologação | 9000200 e 9000202 cadastrados; 9000201 **sem** linha até o passo E7 |
 | [`ENCAMINHADOR_4.1.0_Diplomas.csv`](ENCAMINHADOR_4.1.0_Diplomas.csv) | aba `Diplomas` de homologação | registro manual de 9000202 em 20262 (E8) |
 | [`ENCAMINHADOR_4.1.0_DECISOES_CADASTRO.csv`](ENCAMINHADOR_4.1.0_DECISOES_CADASTRO.csv) | `PEDIDOS_COLACAO` → `DECISOES_CADASTRO` | `APROVADO` para 0002, no passo E6, antes do cadastro na central |
+
+## 4.2.0 — colação antecipada (roteiro A1–A5 do [HOMOLOGACAO.md](../HOMOLOGACAO.md))
+
+Linhas para a **cópia de homologação** da aba `Diplomas` ([`ANTECIPADA_4.2.0_Diplomas.csv`](ANTECIPADA_4.2.0_Diplomas.csv)), nas colunas de mesmo título. Registro ID e Versão ficam vazios: a página do ADMINISTRADOR preenche ao abrir.
+
+| Linha | Caso | Resultado esperado |
+|---|---|---|
+| 2 | `SIM` (como grava o formulário) | aparece no filtro, com etiqueta |
+| 3 | `NÃO` | fora do filtro |
+| 4 | vazio (registro digitado à mão) | fora do filtro |
+| 5 | `Sim` digitado à mão, Dados Pessoais `OK` | aparece no filtro da etapa Histórico Escolar |

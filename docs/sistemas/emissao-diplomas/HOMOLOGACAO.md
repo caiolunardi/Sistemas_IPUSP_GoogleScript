@@ -1,5 +1,19 @@
 # Homologação — Gerenciador de Colação de Grau e Diplomas
 
+## 4.2.0 (09/12/2026) — em PR, não enviada ao Google
+
+Testes locais: `testar_integridade.js` 21 ok (1 novo: a lista marca `SIM`/`Sim` da coluna `Colação Antecipada?`; `NÃO`, vazio ou sem a coluna não marcam; LEITOR lê; nada é gravado), `testar_navegador.js` 26 ok (1 novo: filtro nas etapas 1 a 3, combinação com a busca, seleção em lote limitada aos visíveis, botão oculto na etapa 4, contraste ≥ 4,5:1 e alvo de 44 px nos dois temas), `testar_acesso.js` 40 ok, `testar_encaminhador.js` 25 ok, `testar_historico.js` com as 2 falhas de sempre (planilha real de Regras).
+
+Só leitura: a 4.2.0 não grava nada novo, não cria coluna e não muda permissões. Linhas em [dados fictícios da 4.2.0](dados-ficticios/README.md#420--colação-antecipada-roteiro-a1a5-do-homologacaomd).
+
+| # | Passo | Esperado |
+|---|---|---|
+| A1 | Abrir a colação 20262 na etapa Dados Pessoais | botão "Só colação antecipada (1)"; card de 9000301 com a etiqueta "⚡ Colação antecipada"; 9000302 e 9000303 sem etiqueta |
+| A2 | Clicar no botão | só 9000301 na lista; o botão fica destacado com "✓"; clicar de novo volta todos |
+| A3 | Com o filtro ligado, "Selecionar todos" | seleciona só os visíveis (ações em lote pegam só eles) |
+| A4 | Com o filtro ligado, passar 9000304 (antecipada, já com Dados Pessoais OK) nas abas Histórico Escolar e Colação de Grau | aparece filtrado nas duas abas; na aba Emissão de Diploma o botão some |
+| A5 | Conta LEITOR | vê o botão e a etiqueta; nada grava |
+
 ## 4.1.0 (10/11/2026) — em PR sobre a 4.0.1, não enviada ao Google
 
 Testes locais: `testar_encaminhador.js` 22 ok (novo), `testar_acesso.js` 40 ok, `testar_integridade.js` 20 ok, `testar_navegador.js` 23 ok, `testar_historico.js` ok (as 2 de sempre aceitas pelo nome). Na integridade, o teste do autocadastro virou o teste do D6 (sem cadastro na central, nada é criado) e o do autocadastro simultâneo saiu, porque o autocadastro não existe mais. Contrato e motivos: [ENCAMINHADOR_COLACAO.md](ENCAMINHADOR_COLACAO.md).

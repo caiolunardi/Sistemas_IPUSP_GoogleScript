@@ -28,7 +28,7 @@
 
 
 
-const VERSAO_DIPLOMAS = "4.1.0";
+const VERSAO_DIPLOMAS = "4.2.0";
 
 const ABA_DIPLOMAS = "Diplomas";
 const ABA_INFOS = "INFOS";
@@ -714,6 +714,9 @@ function obterAlunos(colacao, statusDesejado) {
   const colStatusColacaoEnc = obterColunaOpcional_(mapa, "statusColacaoEncerramento");
   const colEmailColacaoEnviado = obterColunaOpcional_(mapa, "emailColacaoEnviado");
   const colEmailDiplomaEnviado = obterColunaOpcional_(mapa, "emailDiplomaEnviado");
+  // 4.2.0: coluna preenchida pelo formulário (legado e 2.x, via
+  // encaminhador). Opcional: sem ela, ninguém aparece como antecipado.
+  const colAntecipada = mapa[CABECALHOS_FORMULARIO_COLACAO.colacaoAntecipada] || null;
 
   const ultimaLinha = aba.getLastRow();
   const ultimaColuna = aba.getLastColumn();
@@ -780,7 +783,8 @@ function obterAlunos(colacao, statusDesejado) {
         linhaDados[colPsi - 1] === "SIM"
       ),
       status: rotulos[etapaAtual],
-      emailEnviado: emailEnviado
+      emailEnviado: emailEnviado,
+      colacaoAntecipada: colAntecipada ? pediuColacaoAntecipada_(linhaDados[colAntecipada - 1]) : false
     });
 
   });
@@ -789,6 +793,13 @@ function obterAlunos(colacao, statusDesejado) {
 
   return alunos;
 
+}
+
+// "SIM" (formulário 2.x) ou "Sim"/"sim" (legado e digitação à mão).
+// Qualquer outra coisa (NÃO, vazio) conta como não pedido.
+function pediuColacaoAntecipada_(valor) {
+  if (valor === true) return true;
+  return String(valor || "").trim().toUpperCase() === "SIM";
 }
 
 function obterDetalheAluno(registroId) {

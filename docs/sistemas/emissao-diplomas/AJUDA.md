@@ -23,3 +23,9 @@ Conferir na homologação que a Central fala o mesmo que a tela (perfis e textos
 - FAQ: "Como os pedidos do formulário de colação chegam à lista?".
 
 Conferir na homologação (roteiro E1–E11) que os textos batem com a faixa de pendências e com a mensagem da pasta.
+
+**1.4** (09/12/2026, com a 4.2.0 do sistema):
+
+- "Lista de alunos": o botão "Só colação antecipada" das etapas 1 a 3 e a etiqueta "⚡ Colação antecipada" nos cards; palavras de busca "antecipada" e "urgência".
+
+Conferir na homologação (roteiro A1–A5) que o texto bate com o botão.
